@@ -1,0 +1,1216 @@
+/* ============================================================================
+   SETAD JANG 1939 — v359 ZERO-TO-HUNDRED 32-BIT PIXEL-ART LOBBY SYSTEM
+   Crafted for razor-sharp retro-modern pixel aesthetics on Desktop & Mobile
+   ============================================================================ */
+
+:root {
+  --px-ink: #0c0e11;
+  --px-bg-deep: #13161a;
+  --px-panel-1: #2a2e34;
+  --px-panel-2: #1c2025;
+  --px-panel-3: #15181c;
+  --px-border: #4a5058;
+  --px-border-hi: #6d7580;
+  --px-border-dk: #0c0e11;
+  --px-gold: #ffd24d;
+  --px-gold-hi: #fff2a8;
+  --px-gold-dk: #8f5c0a;
+  --px-green: #20d97d;
+  --px-green-hi: #8effc6;
+  --px-green-dk: #0c6939;
+  --px-cyan: #e0ad3b;
+  --px-cyan-hi: #f5d16e;
+  --px-red: #ff475c;
+  --px-shadow-sm: 0 2px 0 var(--px-ink);
+  --px-shadow-md: 0 4px 0 var(--px-ink);
+  --px-shadow-lg: 0 6px 0 var(--px-ink);
+  --px-bevel-panel:
+    0 0 0 2px var(--px-ink),
+    inset 2px 2px 0 rgba(165, 165, 164, 0.30),
+    inset -2px -2px 0 rgba(15, 17, 20, 0.72),
+    var(--px-shadow-md);
+  --px-bevel-btn:
+    0 0 0 2px var(--px-ink),
+    inset 2px 2px 0 rgba(180, 180, 179, 0.36),
+    inset -2px -2px 0 rgba(15, 17, 20, 0.68),
+    0 3px 0 var(--px-ink);
+  --px-bevel-gold:
+    0 0 0 2px var(--px-ink),
+    inset 2px 2px 0 var(--px-gold-hi),
+    inset -2px -2px 0 var(--px-gold-dk),
+    0 4px 0 var(--px-ink);
+  --px-bevel-green:
+    0 0 0 2px var(--px-ink),
+    inset 2px 2px 0 var(--px-green-hi),
+    inset -2px -2px 0 var(--px-green-dk),
+    0 4px 0 var(--px-ink);
+}
+
+/* 1. GLOBAL CRISP PIXEL RENDERING & COMMAND ROOM BACKDROP */
+html, body {
+  background-color: var(--px-bg-deep) !important;
+}
+
+html body .desk,
+html[data-season] body .desk {
+  background-color: #17191c !important;
+  background-image:
+    radial-gradient(ellipse 90% 75% at 50% 35%, rgba(56, 58, 61, 0.24) 0%, rgba(15, 17, 20, 0.82) 100%),
+    url('/assets/img/px_lobby/px_desk_tile.webp?v=359') !important;
+  background-size: 100% 100%, 128px 128px !important;
+  background-repeat: no-repeat, repeat !important;
+  image-rendering: pixelated !important;
+  filter: saturate(0.14) brightness(0.92) !important;
+}
+
+html body .lantern {
+  display: none !important;
+}
+
+html body img,
+html body canvas,
+html body .pack,
+html body .avatar,
+html body .dk-img,
+html body .v358-top-ico,
+html body .lvl-rc-ico,
+html body .toplogo img {
+  image-rendering: pixelated !important;
+}
+
+/* 2. CORE PLATES & PANELS — 32-BIT STEPPED PIXEL CONSOLES */
+html body .app .plate,
+html[data-season] body .app .plate,
+html body div.app > header.top,
+html[data-season] body div.app > header.top,
+html body div.app main.lobby aside.col.right > section.plate,
+html[data-season] body div.app main.lobby aside.col.right > section.plate,
+html body .app #bpPanel,
+html[data-season] body .app #bpPanel,
+html body .app #rcMisPlate,
+html[data-season] body .app #rcMisPlate,
+html body .app #wkTopPlate,
+html[data-season] body .app #wkTopPlate,
+html body .app #evPromoPlate,
+html[data-season] body .app #evPromoPlate,
+html body .app .slots-wrap,
+html[data-season] body .app .slots-wrap,
+html body .app .show.plate,
+html[data-season] body .app .show.plate {
+  border-radius: 2px !important;
+  background-color: var(--px-panel-2) !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, var(--px-panel-1) 0%, var(--px-panel-2) 60%, var(--px-panel-3) 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  background-repeat: repeat, no-repeat !important;
+  border: 2px solid var(--px-border) !important;
+  box-shadow: var(--px-bevel-panel) !important;
+  backdrop-filter: saturate(0.14) brightness(0.92) !important;
+  -webkit-backdrop-filter: saturate(0.14) brightness(0.92) !important;
+}
+
+/* Crisp pixel corner rivet accents on top header & showcase monitor */
+html body div.app > header.top,
+html[data-season] body div.app > header.top {
+  border-bottom: 2px solid #686a6d !important;
+}
+
+/* 3. TOP BAR: AVATAR, CUP CHIP, LEVEL PLATE, RESOURCES, ICON BUTTONS */
+html body header.top .who.plate {
+  border-radius: 2px !important;
+  border: 2px solid #5f6164 !important;
+  box-shadow: var(--px-bevel-btn) !important;
+}
+
+html body header.top .avwrap,
+html body header.top .avatar {
+  border-radius: 2px !important;
+  border: 2px solid var(--px-gold) !important;
+  box-shadow: 0 0 0 2px var(--px-ink), inset 0 0 0 1px rgba(255, 242, 168, 0.5) !important;
+}
+
+html body header.top .cupchip,
+html body header.top #lvlPlate,
+html body #res .res-click,
+html[data-season] body #res .res-click {
+  border-radius: 2px !important;
+  background-color: #1e2023 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #2f3134 0%, #202225 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border: 2px solid #606265 !important;
+  box-shadow: var(--px-bevel-btn) !important;
+}
+
+html body header.top .lvl-badge {
+  border-radius: 2px !important;
+  border: 2px solid var(--px-gold) !important;
+  box-shadow: 0 0 0 2px var(--px-ink) !important;
+}
+
+html body header.top .ibtn,
+html[data-season] body header.top .ibtn {
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, #333538 0%, #222427 100%) !important;
+  border: 2px solid #66686b !important;
+  box-shadow: var(--px-bevel-btn) !important;
+  transition: transform .08s steps(2), filter .12s ease !important;
+}
+
+html body header.top .ibtn:hover {
+  border-color: var(--px-gold) !important;
+  filter: brightness(1.12) !important;
+}
+
+html body header.top .ibtn:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 0 0 2px var(--px-ink), inset 2px 2px 0 rgba(0, 0, 0, 0.5), 0 1px 0 var(--px-ink) !important;
+}
+
+html body header.top .ibtn img.px-top-ico {
+  width: 24px !important;
+  height: 24px !important;
+  object-fit: contain !important;
+  image-rendering: pixelated !important;
+  display: block !important;
+}
+
+/* Crisp pixel square notification dots */
+html body .dot,
+html body .ibtn .dot,
+html body .mbtn .dot,
+html body #dock .dk .dot {
+  border-radius: 2px !important;
+  background: var(--px-red) !important;
+  border: 2px solid var(--px-ink) !important;
+  box-shadow: inset 1px 1px 0 #ff9aa6, 0 2px 0 var(--px-ink) !important;
+}
+
+/* 4. STEPPED PIXEL PROGRESS BARS EVERYWHERE */
+html body .xp .bar,
+html body .bp-bar,
+html body .rcm-bar,
+html body .dl7-bar,
+html body .bar {
+  border-radius: 2px !important;
+  background: #111316 !important;
+  border: 2px solid #484a4d !important;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.75) !important;
+  overflow: hidden !important;
+}
+
+html body .xp .bar > i,
+html body .bp-bar > i,
+html body .rcm-bar > i,
+html body .dl7-bar > i,
+html body .bar > i {
+  border-radius: 0 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_bar_stripe.webp?v=359'),
+    linear-gradient(180deg, #42f59b 0%, #19bf6b 65%, #118c4d 100%) !important;
+  background-size: 16px 16px, 100% 100% !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35) !important;
+  image-rendering: pixelated !important;
+}
+
+/* 5. LEFT MENU BUTTONS & HERO PLAY CTA — TACTILE PIXEL ARCADE KEYS */
+html body .menu .mbtn,
+html[data-season] body .menu .mbtn {
+  border-radius: 2px !important;
+  background-color: #27292c !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #333538 0%, #232528 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border: 2px solid #5e6063 !important;
+  box-shadow: var(--px-bevel-btn) !important;
+  transition: transform .08s steps(2), border-color .1s ease, filter .1s ease !important;
+}
+
+html body .menu .mbtn:hover {
+  border-color: var(--px-cyan) !important;
+  filter: brightness(1.1) !important;
+}
+
+html body .menu .mbtn:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 0 0 2px var(--px-ink), inset 2px 2px 0 rgba(0, 0, 0, 0.45), 0 1px 0 var(--px-ink) !important;
+}
+
+/* Hero Play / Battle Button */
+html body .menu .mbtn.play,
+html body .menu .mbtn[data-m="play"],
+html body .bigplay,
+html[data-season] body .menu .mbtn.play,
+html[data-season] body .bigplay {
+  border-radius: 2px !important;
+  background-image:
+    url('/assets/img/px_lobby/px_bar_stripe.webp?v=359'),
+    linear-gradient(180deg, #2ef08d 0%, #18ba67 60%, #108a4b 100%) !important;
+  background-size: 16px 16px, 100% 100% !important;
+  border: 2px solid #8effc6 !important;
+  color: #061c10 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  box-shadow: var(--px-bevel-green) !important;
+}
+
+html body .menu .mbtn.play:hover,
+html body .bigplay:hover {
+  filter: brightness(1.08) !important;
+  border-color: #ffffff !important;
+}
+
+/* 6. SHOWCASE STAGE MONITOR, SEASON TABS, PIXEL ARROWS, COUNTDOWN */
+html body .show.plate {
+  border: 2px solid #696b6e !important;
+}
+
+html body .show-season-bar button,
+html body .show-season-bar .sb-tab,
+html body .show-season-bar > * {
+  border-radius: 2px !important;
+  border: 2px solid #56585b !important;
+  box-shadow: 0 2px 0 var(--px-ink) !important;
+}
+
+html body .show-season-bar .on,
+html body .show-season-bar .active {
+  border-color: var(--px-gold) !important;
+  background: linear-gradient(180deg, #ffd85e 0%, #c98c16 100%) !important;
+  color: #170f03 !important;
+}
+
+html body .show .arrow {
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, #343639 0%, #222427 100%) !important;
+  border: 2px solid var(--px-gold) !important;
+  box-shadow: 0 0 0 2px var(--px-ink), 0 3px 0 var(--px-ink) !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+html body .show .arrow img.px-arr-ico {
+  width: 18px !important;
+  height: 24px !important;
+  object-fit: contain !important;
+  image-rendering: pixelated !important;
+  display: block !important;
+}
+
+html body .show .cdown {
+  border-radius: 2px !important;
+  background: #17191c !important;
+  border: 2px solid #5b5d60 !important;
+  box-shadow: 0 0 0 2px var(--px-ink), inset 0 2px 0 rgba(0, 0, 0, 0.6) !important;
+}
+
+html body .ev-chest-cta,
+html[data-season] body .ev-chest-cta {
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, #ffe06b 0%, #d49217 100%) !important;
+  border: 2px solid var(--px-gold-hi) !important;
+  color: #1c1203 !important;
+  box-shadow: var(--px-bevel-gold) !important;
+}
+
+/* 7. EVENT DOCK (#dock) */
+html body #dock .dk,
+html[data-season] body #dock .dk {
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, #313336 0%, #222427 100%) !important;
+  border: 2px solid #5f6164 !important;
+  box-shadow: var(--px-bevel-btn) !important;
+}
+
+html body #dock .dk:hover {
+  border-color: var(--px-gold) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* 8. BATTLE CHESTS BAYS (.slots-wrap & .slot) */
+html body .slots .slot,
+html[data-season] body .slots .slot {
+  border-radius: 2px !important;
+  background-color: #202225 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #2e3033 0%, #1e2023 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border: 2px solid #5a5c5f !important;
+  box-shadow: var(--px-bevel-btn) !important;
+}
+
+html body .slots .slot.unlocking {
+  border-color: var(--px-cyan) !important;
+  box-shadow:
+    0 0 0 2px var(--px-ink),
+    inset 2px 2px 0 rgba(224, 173, 59, 0.35),
+    inset -2px -2px 0 rgba(15, 17, 20, 0.72),
+    0 3px 0 var(--px-ink) !important;
+}
+
+html body .slots .slot.ready {
+  border-color: var(--px-green) !important;
+  box-shadow:
+    0 0 0 2px var(--px-ink),
+    inset 2px 2px 0 rgba(142, 255, 198, 0.45),
+    inset -2px -2px 0 rgba(12, 105, 57, 0.65),
+    0 3px 0 var(--px-ink) !important;
+}
+
+html body .slots .slot .go,
+html body .slots .slot .timer,
+html body .slots-wrap .linkbtn {
+  border-radius: 2px !important;
+  border: 2px solid var(--px-ink) !important;
+  box-shadow: 0 2px 0 var(--px-ink) !important;
+}
+
+html body .slots .slot .go {
+  background: linear-gradient(180deg, #2ef08d 0%, #15a85b 100%) !important;
+  color: #061c10 !important;
+  border-color: #8effc6 !important;
+  box-shadow: 0 0 0 2px var(--px-ink), 0 2px 0 var(--px-ink) !important;
+}
+
+/* 9. ALL MODALS & POPUPS — UNIFIED 32-BIT PIXEL WINDOWS */
+html body .ovl {
+  background: rgba(14, 16, 19, 0.84) !important;
+  backdrop-filter: saturate(0.14) brightness(0.92) !important;
+  -webkit-backdrop-filter: saturate(0.14) brightness(0.92) !important;
+}
+
+html body .ovl .modal,
+html body .ovl .s3.shop-v57,
+html body .ovl .bpw,
+html body .ovl .se-win,
+html body .ovl .ops-win,
+html body .ovl .ev-win,
+html body .ovl .sb-win,
+html body .ovl .pf2,
+html body .ovl .pf-wrap,
+html body .ovl .wh-win,
+html body .ovl .skn-modal,
+html body .ovl .evc-modal,
+html[data-season] body .ovl .modal,
+html[data-season] body .ovl .s3.shop-v57,
+html[data-season] body .ovl .evc-modal {
+  border-radius: 2px !important;
+  background-color: #212326 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #2c2e31 0%, #1f2124 65%, #1a1c1f 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border: 2px solid #67696c !important;
+  box-shadow:
+    0 0 0 3px var(--px-ink),
+    inset 2px 2px 0 rgba(174, 174, 173, 0.34),
+    inset -2px -2px 0 rgba(15, 17, 20, 0.78),
+    0 8px 0 var(--px-ink) !important;
+}
+
+/* Modal sub-cards: Daily Login (.dl7), Shop cards, Event Chest cards, Skins cards, Mission rows */
+html body .ovl .dl7 .dl-c,
+html body .ovl .dl7 .dl-card,
+html body .ovl .dl-a,
+html body .ovl .s3 .s3-pk,
+html body .ovl .s3 .s3-bun,
+html body .ovl .s3 .s3-day,
+html body .ovl .s3 .s3-g,
+html body .ovl .s3 .s3-c,
+html body .ovl .evc-modal .evc-chest-card,
+html body .ovl .skn-modal .skn-card,
+html body .ovl .skn-modal .skn-stage,
+html body .ovl .bpw .rw,
+html body .ovl .ca,
+html body .rcm-item,
+html body .wkt-row {
+  border-radius: 2px !important;
+  border: 2px solid #56585b !important;
+  box-shadow:
+    0 0 0 2px var(--px-ink),
+    inset 2px 2px 0 rgba(174, 174, 173, 0.22),
+    inset -2px -2px 0 rgba(15, 17, 20, 0.65),
+    0 3px 0 var(--px-ink) !important;
+}
+
+/* Modal Close Buttons (X) */
+html body .ovl .x,
+html body .ovl .close,
+html body .ovl [data-close],
+html body .ovl .mclose {
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, #b82c40 0%, #7d1827 100%) !important;
+  border: 2px solid #ff8c9b !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 2px var(--px-ink), 0 3px 0 var(--px-ink) !important;
+}
+
+html body .ovl .x:hover,
+html body .ovl .close:hover {
+  filter: brightness(1.15) !important;
+}
+
+/* Crisp pixel pills, tags, ribbons & primary CTA buttons inside modals */
+html body .ovl .tag,
+html body .ovl .badge,
+html body .ovl .skn-tag,
+html body .ovl .s3-rib,
+html body .ovl .dl-tag,
+html body .ovl .dl-day,
+html body .ovl .dl-pill,
+html body .ovl .tab,
+html body .ovl .skn-tab {
+  border-radius: 2px !important;
+  border: 2px solid var(--px-ink) !important;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.28), 0 2px 0 var(--px-ink) !important;
+}
+
+html body .ovl button.primary,
+html body .ovl .btn.primary,
+html body .ovl .dl-btn,
+html body .ovl .dl-claim,
+html body .ovl .skn-btn,
+html body .ovl .s3-btn,
+html body .ovl .gbtn,
+html body .wkt-all,
+html body .wks-btn {
+  border-radius: 2px !important;
+  border: 2px solid var(--px-gold-hi) !important;
+  box-shadow: var(--px-bevel-gold) !important;
+  transition: transform .08s steps(2) !important;
+}
+
+html body .ovl button.primary:active,
+html body .ovl .dl-btn:active,
+html body .ovl .skn-btn:active,
+html body .ovl .s3-btn:active {
+  transform: translateY(2px) !important;
+}
+
+/* 10. MOBILE BOTTOM NAV BAR (#mbar) — 32-BIT PIXEL CONSOLE BAR */
+html body #mbar,
+html[data-season] body #mbar {
+  border-radius: 0 !important;
+  background-color: #1d1f22 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #292b2e 0%, #1a1c1f 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border-top: 2px solid #696b6e !important;
+  box-shadow: 0 -2px 0 var(--px-ink) !important;
+}
+
+html body #mbar button {
+  border-radius: 2px !important;
+}
+
+html body #mbar button.on,
+html body #mbar button.active {
+  background: linear-gradient(180deg, #37393c 0%, #25272a 100%) !important;
+  border: 2px solid var(--px-gold) !important;
+  box-shadow: inset 0 2px 0 var(--px-gold-hi), 0 0 0 2px var(--px-ink) !important;
+}
+
+
+/* ============================================================================
+   v359 ZERO-REMAINDER PIXEL LOCK — SEASON OVERRIDES, DAILY MODAL, RIGHT TABS,
+   TOP BAR BUTTONS, BATTLE CTA, AND MOBILE ARCADE SHELL
+   ============================================================================ */
+
+/* A. Neutralize all autumn-brown seasonal CSS custom properties globally */
+html,
+html[data-season],
+html[data-season="autumn"],
+html[data-season="winter"],
+html[data-season="spring"],
+html[data-season="summer"] {
+  --s-surf1: #2a2c2f !important;
+  --s-surf2: #1d1f22 !important;
+  --s-head1: #333538 !important;
+  --s-head2: #222427 !important;
+  --s-card1: #2d2f32 !important;
+  --s-card2: #1f2124 !important;
+  --s-cta1: #2ef08d !important;
+  --s-cta2: #149e56 !important;
+  --s-cta-ink: #061c10 !important;
+  --s-accent: #ffd24d !important;
+  --s-accent-hi: #fff2a8 !important;
+  --s-line: #585a5d !important;
+  --s-line-hi: #9d9d9c !important;
+  --s-muted: #b3b3b2 !important;
+  --s-ink: #ebebea !important;
+  --s-glow: rgba(32, 217, 125, 0.35) !important;
+}
+
+/* B. Top Header & Icon Buttons — crisp pixel squares (zero circles/brown) */
+html[data-season] body div.app > header.top,
+html[data-season="autumn"] body div.app > header.top,
+html body div.app > header.top {
+  border-radius: 2px !important;
+  background-color: #1f2124 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #2d2f32 0%, #1f2124 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border: 2px solid #67696c !important;
+  box-shadow: var(--px-bevel-panel) !important;
+}
+
+html[data-season] body .app .ibtn.plate,
+html[data-season="autumn"] body .app .ibtn.plate,
+html body .app .ibtn.plate,
+html[data-season] body .app header.top .ibtn.plate,
+html body .app header.top .ibtn.plate {
+  border-radius: 2px !important;
+  background-color: #292b2e !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #36383b 0%, #232528 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border: 2px solid #696b6e !important;
+  box-shadow: var(--px-bevel-btn) !important;
+}
+
+html[data-season] body .app .who.plate,
+html[data-season="autumn"] body .app .who.plate,
+html body .app .who.plate,
+html[data-season] body .app .cupchip,
+html[data-season="autumn"] body .app .cupchip,
+html body .app .cupchip {
+  border-radius: 2px !important;
+  background-color: #232528 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #323437 0%, #212326 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border: 2px solid #646669 !important;
+  box-shadow: var(--px-bevel-btn) !important;
+}
+
+/* C. Desktop Active Menu Button (نبرد / active tab) — Emerald-Gold Pixel Hero */
+html[data-season] body #menu .mbtn.on,
+html[data-season="autumn"] body #menu .mbtn.on,
+html[data-season] body .app #menu .mbtn.on,
+html body .app #menu .mbtn.on {
+  border-radius: 2px !important;
+  background-color: #179e58 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_bar_stripe.webp?v=359'),
+    linear-gradient(180deg, #2ef08d 0%, #18ba67 58%, #0f8246 100%) !important;
+  background-size: 16px 16px, 100% 100% !important;
+  border: 2px solid #8effc6 !important;
+  color: #061c10 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  box-shadow: var(--px-bevel-green) !important;
+}
+
+html[data-season] body #menu .mbtn:not(.on),
+html[data-season="autumn"] body #menu .mbtn:not(.on),
+html body .app #menu .mbtn:not(.on) {
+  border-radius: 2px !important;
+  background-color: #282a2d !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #333538 0%, #232528 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border: 2px solid #5e6063 !important;
+  box-shadow: var(--px-bevel-btn) !important;
+}
+
+/* D. Right Column Tabs (#rcCrTabs: مأموریت‌ها / برترین‌ها) & Promo Plate (#evPromoPlate) */
+html[data-season] body .app #rcCrTabs,
+html body .app #rcCrTabs {
+  border-radius: 2px !important;
+  background: #191b1e !important;
+  border: 2px solid #585a5d !important;
+  box-shadow: 0 0 0 2px var(--px-ink) !important;
+  padding: 3px !important;
+}
+
+html[data-season] body .app #rcCrTabs .rc-cr-tab,
+html body .app #rcCrTabs .rc-cr-tab {
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, #2e3033 0%, #1f2124 100%) !important;
+  border: 2px solid #545659 !important;
+  color: #d2d2d1 !important;
+  box-shadow: inset 1px 1px 0 rgba(180, 180, 179, 0.25), 0 2px 0 var(--px-ink) !important;
+}
+
+html[data-season] body .app #rcCrTabs .rc-cr-tab.on,
+html[data-season="autumn"] body .app #rcCrTabs .rc-cr-tab.on,
+html body .app #rcCrTabs .rc-cr-tab.on {
+  border-radius: 2px !important;
+  background-image:
+    url('/assets/img/px_lobby/px_bar_stripe.webp?v=359'),
+    linear-gradient(180deg, #ffe06b 0%, #d49217 100%) !important;
+  background-size: 16px 16px, 100% 100% !important;
+  border: 2px solid var(--px-gold-hi) !important;
+  color: #1c1203 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  box-shadow: var(--px-bevel-gold) !important;
+}
+
+html[data-season] body .app .right #evPromoPlate.evp-plate,
+html[data-season="autumn"] body .app .right #evPromoPlate.evp-plate,
+html body .app .right #evPromoPlate.evp-plate,
+html[data-season] body .app .right #evPromoPlate .evp-viewport,
+html[data-season] body .app .right #evPromoPlate .evp-slide,
+html[data-season] body .app .right #evPromoPlate .evp-badge,
+html[data-season] body .app .right #evPromoPlate .evp-live,
+html[data-season] body .app .right #evPromoPlate .evp-nav,
+html body .app #takAdBanner {
+  border-radius: 2px !important;
+}
+
+html[data-season] body .app .right #evPromoPlate .evp-dots i,
+html body .app .pips i {
+  border-radius: 0 !important;
+}
+
+/* E. Daily Login 7-Day Modal (.ovl .dl7) — Crisp Navy & Gold Pixel Cards */
+html[data-season] body .ovl .dl7,
+html[data-season="autumn"] body .ovl .dl7,
+html body .ovl .dl7 {
+  border-radius: 2px !important;
+  background-color: #1f2124 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #2c2e31 0%, #1e2023 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border: 2px solid #696b6e !important;
+  box-shadow:
+    0 0 0 3px var(--px-ink),
+    inset 2px 2px 0 rgba(174, 174, 173, 0.34),
+    inset -2px -2px 0 rgba(15, 17, 20, 0.78),
+    0 8px 0 var(--px-ink) !important;
+}
+
+html[data-season] body .ovl .dl7 .dl-hd,
+html[data-season="autumn"] body .ovl .dl7 .dl-hd,
+html body .ovl .dl7 .dl-hd {
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, #343639 0%, #232528 100%) !important;
+  border-bottom: 2px solid #5f6164 !important;
+}
+
+html[data-season] body .ovl .dl7 .dl-d,
+html[data-season="autumn"] body .ovl .dl7 .dl-d,
+html body .ovl .dl7 .dl-d {
+  border-radius: 2px !important;
+  background-color: #232528 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #313336 0%, #212326 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border: 2px solid #5a5c5f !important;
+  box-shadow:
+    0 0 0 2px var(--px-ink),
+    inset 2px 2px 0 rgba(174, 174, 173, 0.25),
+    inset -2px -2px 0 rgba(15, 17, 20, 0.68),
+    0 3px 0 var(--px-ink) !important;
+}
+
+html[data-season] body .ovl .dl7 .dl-d.today,
+html[data-season="autumn"] body .ovl .dl7 .dl-d.today,
+html body .ovl .dl7 .dl-d.today {
+  border-color: var(--px-gold) !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #484a4d 0%, #2b2d30 100%) !important;
+  box-shadow:
+    0 0 0 2px var(--px-ink),
+    inset 2px 2px 0 var(--px-gold-hi),
+    inset -2px -2px 0 var(--px-gold-dk),
+    0 4px 0 var(--px-ink) !important;
+}
+
+html[data-season] body .ovl .dl7 .dl-d.big,
+html[data-season="autumn"] body .ovl .dl7 .dl-d.big,
+html body .ovl .dl7 .dl-d.big {
+  border-color: var(--px-cyan) !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #3b3d40 0%, #25272a 100%) !important;
+}
+
+html[data-season] body .ovl .dl7 .dl-d .dl-n,
+html[data-season] body .ovl .dl7 .dl-d .dl-ok,
+html[data-season] body .ovl .dl7 .dl-d .dl-badge,
+html[data-season] body .ovl .dl7 .dl-d em,
+html[data-season] body .ovl .dl7 .dl-d span.dl-tag,
+html body .ovl .dl7 .dl-n,
+html body .ovl .dl7 .dl-ok {
+  border-radius: 2px !important;
+}
+
+html[data-season] body .ovl .dl7 .dl-claim,
+html[data-season="autumn"] body .ovl .dl7 .dl-claim,
+html body .ovl .dl7 .dl-claim {
+  border-radius: 2px !important;
+  background-image:
+    url('/assets/img/px_lobby/px_bar_stripe.webp?v=359'),
+    linear-gradient(180deg, #2ef08d 0%, #18ba67 60%, #108a4b 100%) !important;
+  background-size: 16px 16px, 100% 100% !important;
+  border: 2px solid #8effc6 !important;
+  color: #061c10 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  box-shadow: var(--px-bevel-green) !important;
+}
+
+/* F. Mobile Layout (.app.m2) — Zero Rounded Orbs, Zero Brown Bars */
+html body .app.m2 #mEvent,
+html[data-season] body .app.m2 #mEvent {
+  border-radius: 2px !important;
+  background-color: #232528 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(90deg, #333538 0%, #212326 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border: 2px solid #67696c !important;
+  box-shadow: var(--px-bevel-btn) !important;
+}
+
+html body .app.m2 #mEvent em {
+  border-radius: 2px !important;
+}
+
+html body .app.m2 .slots-wrap,
+html[data-season] body .app.m2 .slots-wrap,
+html body .app.m2 .slot,
+html[data-season] body .app.m2 .slot,
+html body .app.m2 .show.plate,
+html[data-season] body .app.m2 .show.plate,
+html body .app.m2 .who.plate,
+html[data-season] body .app.m2 .who.plate,
+html body .app.m2 #dock .dk,
+html[data-season] body .app.m2 #dock .dk {
+  border-radius: 2px !important;
+}
+
+html body .app.m2 #mbar,
+html[data-season] body .app.m2 #mbar {
+  border-radius: 0 !important;
+  background-color: #1d1f22 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #2a2c2f 0%, #191b1e 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border-top: 2px solid #696b6e !important;
+  box-shadow: 0 -2px 0 var(--px-ink) !important;
+}
+
+/* Mobile Center Battle Key — Crisp 32-Bit Pixel Square Arcade Button (replaces round orange orb) */
+html body .app.m2 #mbar .mb-play .disc,
+html[data-season] body .app.m2 #mbar .mb-play .disc {
+  border-radius: 3px !important;
+  width: 64px !important;
+  height: 64px !important;
+  background-color: #179e58 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_bar_stripe.webp?v=359'),
+    linear-gradient(180deg, #32f593 0%, #18ba67 58%, #0e7a41 100%) !important;
+  background-size: 16px 16px, 100% 100% !important;
+  border: 2px solid #8effc6 !important;
+  box-shadow:
+    0 0 0 3px var(--px-ink),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.45),
+    inset -2px -2px 0 #0a522c,
+    0 5px 0 var(--px-ink) !important;
+}
+
+html body .app.m2 #mbar .mb-play .disc::after,
+html[data-season] body .app.m2 #mbar .mb-play .disc::after {
+  border-radius: 3px !important;
+  inset: -6px !important;
+  border: 2px solid #ffd24d !important;
+}
+
+html body .app.m2 #mbar .mb-play b {
+  color: var(--px-gold-hi) !important;
+  text-shadow: 0 2px 0 var(--px-ink) !important;
+}
+
+html body .app.m2 #mbar .mdot {
+  border-radius: 2px !important;
+  border: 2px solid var(--px-ink) !important;
+  box-shadow: 0 2px 0 var(--px-ink) !important;
+}
+
+/* Toast notifications — crisp pixel banner */
+html[data-season] body .toast,
+html body .toast {
+  border-radius: 2px !important;
+  border: 2px solid var(--px-gold) !important;
+  box-shadow: var(--px-bevel-panel) !important;
+}
+
+
+/* ============================================================================
+   v359 FINAL SPECIFICITY & ICON PROPORTION LOCK
+   Overrides legacy .top.top.top.top header & #mEvent brown styles and locks
+   exact crisp pixel icon dimensions for level/league/cup/top-bar icons.
+   ============================================================================ */
+
+/* 1. Beat legacy .top.top.top.top specificity on header.top */
+html[data-season] body header.top.top.top.top,
+html[data-season="autumn"] body header.top.top.top.top,
+html body div.app > header.top.top.top.top {
+  border-radius: 2px !important;
+  background-color: #1e2023 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #2b2d30 0%, #1d1f22 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border: 2px solid #67696c !important;
+  box-shadow: var(--px-bevel-panel) !important;
+}
+
+/* 2. Beat legacy #cupchip specificity */
+html[data-season] body #cupchip.cupchip.cupchip,
+html[data-season="autumn"] body #cupchip.cupchip.cupchip,
+html body .app #cupchip.cupchip.cupchip {
+  border-radius: 2px !important;
+  background-color: #232528 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(180deg, #333538 0%, #212326 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border: 2px solid #66686b !important;
+  box-shadow: var(--px-bevel-btn) !important;
+}
+
+/* 3. Beat legacy #mEvent brown styling on mobile */
+html[data-season] body .app.m2 #mEvent#mEvent,
+html[data-season="autumn"] body .app.m2 #mEvent#mEvent,
+html body .app.m2 #mEvent#mEvent {
+  border-radius: 2px !important;
+  background-color: #222427 !important;
+  background-image:
+    url('/assets/img/px_lobby/px_panel_bg.webp?v=359'),
+    linear-gradient(90deg, #333538 0%, #1f2124 100%) !important;
+  background-size: 64px 64px, 100% 100% !important;
+  border: 2px solid #67696c !important;
+  box-shadow: var(--px-bevel-btn) !important;
+  color: #eaeae9 !important;
+}
+
+html body .app.m2 #mEvent#mEvent small {
+  color: #bbbbba !important;
+}
+
+html body .app.m2 #mEvent#mEvent b {
+  color: var(--px-gold-hi) !important;
+}
+
+/* 4. Lock crisp pixel icon sizes so animated WebP icons never oversize */
+html body img.lvl-rc-ico {
+  width: 26px !important;
+  height: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
+  flex: 0 0 26px !important;
+  object-fit: contain !important;
+  image-rendering: pixelated !important;
+  display: inline-block !important;
+}
+
+html body img.lg-rc-ico,
+html body img.cup-rc-ico {
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  flex: 0 0 20px !important;
+  object-fit: contain !important;
+  image-rendering: pixelated !important;
+  display: inline-block !important;
+}
+
+html body img.v358-top-ico {
+  width: 24px !important;
+  height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  object-fit: contain !important;
+  image-rendering: pixelated !important;
+  display: block !important;
+}
+
+/* 5. Crisp pixel version badge */
+html body #verTag {
+  font-family: monospace !important;
+  letter-spacing: 0.5px !important;
+  color: #ababaa !important;
+}
+
+/* === v373 Match-Gray Lock for Chest Slots & Header Pills === */
+html body .app .packs .slot,
+html body .app .slots .slot,
+html body .app .slot,
+html body .app .slot.empty,
+html body .app .slot.ready,
+html body .app .slot.open,
+html body .app .slot.locked {
+  background: linear-gradient(180deg, #282d33 0%, #1b1f24 100%) !important;
+  border-color: #4a5058 !important;
+}
+html body .app .slot.ready,
+html body .app .slot.open {
+  border-color: #e0ad3b !important;
+}
+html body .app .packs .phead button,
+html body .app .packs .ph-btns button,
+html body .app #invBtn,
+html body .app #oddsBtn,
+html body .app .slot-btn,
+html body .app .inv-btn {
+  background: linear-gradient(180deg, #2e333a 0%, #1d2126 100%) !important;
+  border-color: #4d535c !important;
+  color: #eeeae0 !important;
+}
+
+/* === v374 Chest-Safe Gray Lock + Centered TAK Logo + Animated Normandy Badge === */
+/* IMPORTANT: Never override background-image on .pack (chests)! Style only .slot & header buttons */
+html body .app #slots .slot .pack,
+html body .app .slots .slot .pack,
+html body .app #mEvent .pack {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+html body .app .packs button:not(.openbtn):not(.cta):not(.go):not(.pk-open):not(.btn-open),
+html body .app .phead button,
+html body .app .c-head button,
+html body .app .chest-head button,
+html body .app .slots-wrap .linkbtn,
+html body .app #storeBtn,
+html body .app #ratesBtn,
+html body .app .odds-btn,
+html body .app .inv-pill {
+  background: linear-gradient(180deg, #2e333a 0%, #1d2126 100%) !important;
+  border-color: #4d535c !important;
+  color: #eeeae0 !important;
+}
+
+/* Centered TAK / ستاد جنگ 1939 Lobby Logo */
+@media (min-width: 821px) and (min-height: 561px) {
+  html body .app .top {
+    position: relative !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  }
+  html body .app .top > .toplogo {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    justify-self: center !important;
+    margin: 0 auto !important;
+    padding: 0 8px !important;
+    text-align: center !important;
+  }
+  html body .app .top > .toplogo img {
+    height: clamp(48px, 6.8vh, 66px) !important;
+    max-height: 68px !important;
+    width: auto !important;
+    max-width: min(260px, 24vw) !important;
+    object-fit: contain !important;
+    image-rendering: auto !important;
+    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.72)) !important;
+  }
+}
+
+/* Animated Normandy Battle Pass GIF/WebP Logo in Lobby */
+html body .app #bpPanel .bp-logo-wrap {
+  width: 56px !important;
+  height: 56px !important;
+  display: grid !important;
+  place-items: center !important;
+}
+html body .app #bpPanel img.bp-dday-logo {
+  width: 54px !important;
+  height: 54px !important;
+  object-fit: contain !important;
+  image-rendering: pixelated !important;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.85)) !important;
+  display: block !important;
+}
+
+
+/* ============================================================================
+   v376 MIDNIGHT NAVY-INDIGO + WARM BRONZE-GOLD TRIM LOBBY THEME
+   Matched directly to user's reference top-bar palette:
+   - Deep Backdrop : #10121a / #121521
+   - Card / Pill   : #222633 -> #161823 -> #0d1018
+   - Subtle Trim   : #6e5d40 / rgba(196, 162, 102, 0.44)
+   ============================================================================ */
+:root {
+  --px-ink: #090b12;
+  --px-bg-deep: #10121a;
+  --px-panel-1: #222633;
+  --px-panel-2: #161823;
+  --px-panel-3: #0e111a;
+  --px-border: #5e513b;
+  --px-border-hi: #8a7552;
+  --px-border-dk: #090b12;
+  --px-bevel-panel:
+    0 0 0 2px #090b12,
+    inset 1px 1px 0 rgba(214, 186, 134, 0.22),
+    inset -1px -1px 0 rgba(8, 10, 16, 0.80),
+    0 4px 12px rgba(4, 6, 12, 0.55);
+  --px-bevel-btn:
+    0 0 0 2px #090b12,
+    inset 1px 1px 0 rgba(214, 186, 134, 0.26),
+    inset -1px -1px 0 rgba(8, 10, 16, 0.78),
+    0 3px 0 #090b12;
+}
+
+/* 1. Lobby Page & Desk Background — Deep Midnight Navy (no gray wash) */
+html, body {
+  background-color: #10121a !important;
+}
+html body .desk,
+html[data-season] body .desk,
+html body #desk,
+html[data-season] body #desk {
+  background-color: #10121a !important;
+  background-image:
+    radial-gradient(ellipse 85% 65% at 50% 28%, rgba(36, 42, 64, 0.46) 0%, rgba(16, 18, 26, 0.88) 68%, rgba(11, 13, 21, 0.98) 100%),
+    linear-gradient(180deg, #151927 0%, #10121a 55%, #0c0e16 100%) !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-repeat: no-repeat !important;
+  filter: none !important;
+}
+html body .app,
+html[data-season] body .app,
+html body .app .lobby,
+html[data-season] body .app .lobby {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 2. Top Header Bar & Mobile Bottom Bar */
+html body div.app > header.top,
+html[data-season] body div.app > header.top,
+html body div.app > header.top.top.top.top,
+html body .app header.top {
+  background-color: #121521 !important;
+  background-image: linear-gradient(180deg, #1b1f2d 0%, #121521 55%, #0d1018 100%) !important;
+  border: 1.5px solid rgba(196, 162, 102, 0.42) !important;
+  box-shadow: 0 6px 20px rgba(4, 6, 14, 0.65), inset 0 1px 0 rgba(255, 232, 185, 0.10) !important;
+}
+html body #mbar,
+html[data-season] body #mbar,
+html body .app.m2 #mbar,
+html[data-season] body .app.m2 #mbar {
+  background-color: #121521 !important;
+  background-image: linear-gradient(180deg, #1d2130 0%, #121521 55%, #0b0d15 100%) !important;
+  border-top: 1.5px solid rgba(196, 162, 102, 0.45) !important;
+  box-shadow: 0 -6px 20px rgba(4, 6, 14, 0.65) !important;
+}
+
+/* 3. Lobby Plates, Side Panels, Chest Bar & Cards */
+html body .app .plate,
+html[data-season] body .app .plate,
+html body div.app main.lobby aside.col.right > section.plate,
+html[data-season] body div.app main.lobby aside.col.right > section.plate,
+html body .app .right .plate,
+html body .app .left .plate,
+html body .app .center .plate,
+html body .app #bpPanel,
+html[data-season] body .app #bpPanel,
+html body .app #rcMisPlate,
+html body .app #wkTopPlate,
+html body .app .slots-wrap.plate {
+  background-color: #141722 !important;
+  background-image: linear-gradient(180deg, #202432 0%, #141722 58%, #0e111a 100%) !important;
+  border: 1.5px solid rgba(196, 162, 102, 0.36) !important;
+  box-shadow: 0 8px 24px rgba(4, 6, 14, 0.55), inset 0 1px 0 rgba(255, 236, 195, 0.08) !important;
+}
+
+/* 4. Top-Bar Pills, Buttons, Chips, Dock & Menu Buttons (Exact Reference Look) */
+html body header.top #lvlPlate,
+html body #res .res-click,
+html[data-season] body #res .res-click,
+html body header.top .ibtn,
+html[data-season] body header.top .ibtn,
+html body .app header.top .ibtn.plate,
+html body .app .cupchip,
+html body .app #cupchip.cupchip.cupchip,
+html body .app #menu .mbtn:not(.on),
+html body .app #dock .dk,
+html[data-season] body .app #dock .dk,
+html body .app .packs .phead button,
+html body .app .packs .ph-btns button,
+html body .app .packs button:not(.openbtn):not(.cta):not(.go):not(.pk-open):not(.btn-open),
+html body .app .phead button,
+html body .app .c-head button,
+html body .app .chest-head button,
+html body .app .slots-wrap .linkbtn,
+html body .app #invBtn,
+html body .app #oddsBtn,
+html body .app #storeBtn,
+html body .app #ratesBtn,
+html body .app .slot-btn,
+html body .app .inv-btn,
+html body .app .odds-btn,
+html body .app .inv-pill,
+html body .app.m2 #mEvent,
+html[data-season] body .app.m2 #mEvent,
+html body .app.m2 #mEvent#mEvent {
+  background-color: #161823 !important;
+  background-image: linear-gradient(180deg, #232734 0%, #161823 56%, #0d1018 100%) !important;
+  border: 1.5px solid rgba(196, 162, 102, 0.44) !important;
+  box-shadow: 0 3px 10px rgba(4, 6, 14, 0.52), inset 0 1px 0 rgba(255, 236, 195, 0.10) !important;
+  color: #f2ecde !important;
+}
+html body .app #menu .mbtn.on,
+html body #mbar button.on,
+html body #mbar button.active {
+  background-image: linear-gradient(180deg, #2b3145 0%, #1b1f2e 58%, #111420 100%) !important;
+  border-color: #ffd24d !important;
+  color: #ffeaa8 !important;
+}
+
+/* 5. Chest Slots — Midnight Navy Cards (Preserve Transparent .pack Images!) */
+html body .app .packs .slot,
+html body .app .slots .slot,
+html body .app .slot,
+html body .app .slot.empty,
+html body .app .slot.ready,
+html body .app .slot.open,
+html body .app .slot.locked,
+html body .slots .slot,
+html[data-season] body .slots .slot {
+  background-color: #151824 !important;
+  background-image: linear-gradient(180deg, #222633 0%, #161823 58%, #0d1018 100%) !important;
+  border: 1.5px solid rgba(196, 162, 102, 0.38) !important;
+  box-shadow: 0 4px 12px rgba(4, 6, 14, 0.50), inset 0 1px 0 rgba(255, 236, 195, 0.08) !important;
+}
+html body .app .slot.ready,
+html body .app .slot.open {
+  border-color: #e8bc52 !important;
+  box-shadow: 0 0 16px rgba(232, 188, 82, 0.24), inset 0 1px 0 rgba(255, 240, 190, 0.16) !important;
+}
+html body .app #slots .slot .pack,
+html body .app .slots .slot .pack,
+html body .app #mEvent .pack {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+/* 6. Tabs & Overlays — Consistent Midnight Navy Backdrop */
+html body .app #rcCrTabs {
+  background: #10121a !important;
+  border-color: rgba(196, 162, 102, 0.38) !important;
+}
+html body .app #rcCrTabs .rc-cr-tab:not(.on) {
+  background: linear-gradient(180deg, #222633 0%, #151824 100%) !important;
+  border-color: rgba(196, 162, 102, 0.30) !important;
+  color: #cfd5e6 !important;
+}
+html body .ovl {
+  background: rgba(9, 11, 18, 0.84) !important;
+  backdrop-filter: blur(3px) !important;
+  -webkit-backdrop-filter: blur(3px) !important;
+}

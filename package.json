@@ -1,0 +1,23 @@
+{
+  "name": "setad-jang-1939-server",
+  "version": "1.0.327",
+  "description": "Production Node.js + SQLite WAL + WebSocket + Anti-Cheat + Modular Zero-Lag Server for Setad Jang 1939 (v317)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test/backend.test.js"
+  },
+  "keywords": [
+    "setad-jang-1939",
+    "ww2",
+    "strategy",
+    "websocket",
+    "sqlite",
+    "anti-cheat"
+  ],
+  "license": "PROPRIETARY"
+}

@@ -1,0 +1,1036 @@
+<!doctype html><html><head><meta name="app-version" content="v369">
+<style id="v312-low-gfx-css">
+body.q-low *,body.q-low *::before,body.q-low *::after,
+body.q-potato *,body.q-potato *::before,body.q-potato *::after{
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+body.q-low #top *,body.q-low #gnav *,body.q-low #armybar *,body.q-low #corner *,
+body.q-potato #top *,body.q-potato #gnav *,body.q-potato #armybar *,body.q-potato #corner *{
+  filter:none!important;
+  animation:none!important;
+}
+</style>
+<script id="v312-auto-low-gfx">
+(function(){
+  try{
+    if(!localStorage.getItem('setad-jang-settings')){
+      var mem = navigator.deviceMemory || 0;
+      var cpu = navigator.hardwareConcurrency || 0;
+      var weakPhone = (mem && mem <= 3) || (cpu && cpu <= 4) || (window.innerWidth <= 480 && (window.devicePixelRatio || 1) <= 2);
+      if(weakPhone){
+        localStorage.setItem('setad-jang-settings', JSON.stringify({ q: 'low', uiFx: false, weather: false }));
+      }
+    }
+  }catch(_){}
+})();
+</script><link rel="preload" as="image" href="/assets/img/login_bg_1.webp?v=377"><link rel="preload" as="style" href="/assets/fonts.css"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08111d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ستاد جنگ"><link rel="apple-touch-icon" href="/assets/img/c126c9e22efdc5.png"><meta name="description" content="بازی استراتژی جنگ جهانی دوم به فارسی؛ کشورت را بردار، ژنرال جمع کن و اروپا را بگیر."><script>
+window.SETAD_API=window.SETAD_API||(location.protocol.indexOf('http')===0?location.origin:'');window.SETAD_WS=window.SETAD_WS||(location.protocol.indexOf('http')===0?((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws'):'');
+</script><script>window.__CLASSMAP="/assets/img/3f54d3db8311a1.webp";</script><link rel="icon" type="image/png" href="/assets/img/df9c0191b16397.png"><script id="trk-js">(function(){var Q=[],sid=Math.random().toString(36).slice(2,10),sent=0,errs=0;var API=function(){return window.SETAD_API||''};var tok=function(){try{return localStorage.getItem('setad-auth-token')||''}catch(e){return ''}};
+function flush(beacon){if(!Q.length||!API())return;var b=JSON.stringify({sid:sid,events:Q.splice(0,50)});var h={'Content-Type':'application/json'};if(tok())h.Authorization='Bearer '+tok();if(beacon&&navigator.sendBeacon&&!tok()){navigator.sendBeacon(API()+'/api/ev',new Blob([b],{type:'application/json'}));return}fetch(API()+'/api/ev',{method:'POST',headers:h,body:b,keepalive:true}).catch(function(){})}
+window.track=function(n,d){try{Q.push({n:n,d:d||undefined});if(Q.length>=20)flush()}catch(e){}};setInterval(flush,10000);addEventListener('pagehide',function(){flush(true)});document.addEventListener('visibilitychange',function(){if(document.hidden)flush(true)});
+function rep(msg,stack){if(!API()||errs>=8)return;errs++;var h={'Content-Type':'application/json'};if(tok())h.Authorization='Bearer '+tok();fetch(API()+'/api/err',{method:'POST',headers:h,body:JSON.stringify({msg:String(msg).slice(0,300),stack:String(stack||'').slice(0,1500)})}).catch(function(){})}
+addEventListener('error',function(e){if(e&&e.message&&!/ResizeObserver|Script error/.test(e.message))rep(e.message,(e.error&&e.error.stack)||(e.filename+':'+e.lineno))});addEventListener('unhandledrejection',function(e){var r=e&&e.reason;if(r&&/closed|ws|Failed to fetch|NetworkError/.test(String(r.message||r)))return;rep('promise: '+(r&&r.message||r),r&&r.stack)});
+window.__repErr=rep})();</script>
+<script>window.__RIMG=["/assets/img/3615d8bddfdf39.webp", "/assets/img/68f71612e8d1f2.webp", "/assets/img/6d4fbc1dd091ae.webp", "/assets/img/22e8e1f9550bab.webp", "/assets/img/ed3fea094a21c7.webp", "/assets/img/25c1b61905b504.webp", "/assets/img/38c7a0d532c22f.webp", "/assets/img/f7a76914c8eba0.webp", "/assets/img/aeca64687843a6.webp", "/assets/img/71575512c74e5b.webp", "/assets/img/ce8d3e7213810e.webp", "/assets/img/78463a0b4aa945.webp", "/assets/img/25834fbc657f44.webp", "/assets/img/824d6fb153cffa.webp", "/assets/img/e703d58dc162e3.webp", "/assets/img/fe4b335aafe5e7.webp", "/assets/img/3ab6ffb0031599.webp", "/assets/img/33c43e8d0dd8b3.webp", "/assets/img/2166433e245af9.webp", "/assets/img/d6a7238ab1e5f0.webp", "/assets/img/712343fa1764d3.webp", "/assets/img/ec59a4359261d1.webp", "/assets/img/54ef0b68330e40.webp", "/assets/img/489af8e5c3636a.webp", "/assets/img/184afbd17c2744.webp", "/assets/img/fbfa1fe6464583.webp", "/assets/img/1045933edaf6f0.webp", "/assets/img/682cfd57fb41e6.webp"];</script><script>
+
+
+window.SETAD_API = window.SETAD_API || "";
+window.SETAD_GOOGLE_ID = window.SETAD_GOOGLE_ID || "";
+window.__authReady = new Promise(function (r) { window.__authResolve = r; });
+</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1">
+<script id="v314-autumn-lock">document.documentElement.dataset.season='autumn';</script>
+
+
+
+
+
+
+
+<script>window.__V275_NW_IMGS={"war": "/assets/img/e44b518d2eb8ec.jpg", "air": "/assets/img/725b50a0dc71c3.jpg", "sea": "/assets/img/fba6f468d1258d.jpg", "dip": "/assets/img/421ee76225dad2.jpg"};</script>
+
+
+
+
+
+
+
+</head><body>
+<title>ستاد جنگ ۱۹۳۹</title>
+
+
+<style id="v213-cow-login-loading">
+/* ===== CALL OF WAR LOADING SCREEN (#ldscr) ===== */
+#ldscr{
+  background:#070d14!important;
+  display:flex;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  padding:clamp(22px,4.8vh,48px) 20px clamp(18px,3.6vh,34px)!important;
+  overflow:hidden!important;
+}
+#ldscr.hide,#ldscr.done,#ldscr.off,#ldscr.out{
+  display:none!important;opacity:0!important;pointer-events:none!important;
+}
+#ldscr .ld-bg, #ldscr #ldbg{background-image:var(--login-bg,url('/assets/img/login_bg_1.webp?v=377'))!important;background-size:cover!important;background-position:center center!important;image-rendering:pixelated!important;
+  position:absolute!important;inset:0!important;z-index:0!important;
+  background-color:#070d14!important;
+  background-image:var(--login-bg,url('/assets/img/login_bg_1.webp?v=377'))!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  image-rendering:auto!important;
+  animation:cowLdDrift 24s ease-in-out infinite alternate!important;
+  filter:contrast(1.04) saturate(1.06)!important;
+}
+#ldscr #ldbg canvas, #ldscr .ld-bg canvas{display:none!important;}
+@keyframes cowLdDrift{0%{transform:scale(1.01)}100%{transform:scale(1.06)}}
+#ldscr::after{
+  content:""!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;
+  background:
+    radial-gradient(ellipse 60% 24% at 50% 8%,rgba(5,10,18,.42),transparent 72%),
+    linear-gradient(180deg,rgba(6,11,19,.36) 0%,rgba(6,11,19,.04) 24%,rgba(6,11,19,.10) 60%,rgba(5,9,15,.72) 82%,rgba(4,7,12,.92) 100%)!important;
+}
+#v130-ld-vig{display:none!important}
+
+/* Exact Call of War 1942 Top Logo Placement (Official TAK Squad Logo) */
+#ldscr #v130-ld-top{
+  position:relative!important;z-index:5!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  background:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;
+  padding:0!important;margin-top:clamp(4px,1.8vh,18px)!important;
+}
+#ldscr .cow42-logo-img{
+  width:clamp(145px,18vw,225px)!important;
+  height:auto!important;
+  display:block!important;
+  object-fit:contain!important;
+  filter:drop-shadow(0 5px 16px rgba(0,0,0,.85))!important;
+  user-select:none!important;pointer-events:none!important;
+}
+#ldscr #v130-ld-sub,
+#ldscr #v130-ld-scene-title,
+#ldscr .cow-ld-kicker{display:none!important;}
+
+/* Exact Call of War 1942 Bottom Loading Bar + Quote + Studio Mark */
+#ldscr #v130-ld-panel{
+  position:relative!important;z-index:5!important;
+  width:min(640px,92vw)!important;padding:0!important;
+  background:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;
+  text-align:center!important;
+  margin-bottom:clamp(4px,1.2vh,12px)!important;
+}
+#ldscr .cow-ld-status{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  font-size:13px!important;font-weight:800!important;letter-spacing:3px!important;
+  color:#ffffff!important;text-shadow:0 2px 8px rgba(0,0,0,.95)!important;
+  margin-bottom:6px!important;
+}
+#ldscr #ldpct{
+  display:none!important;
+}
+#ldscr .v130-bar-wrap{display:block!important;margin:0 auto 12px!important;max-width:340px!important;}
+#ldscr .v130-bar-track{
+  height:7px!important;border-radius:0!important;
+  background:rgba(0,0,0,.88)!important;
+  border:none!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.78)!important;
+  overflow:hidden!important;
+}
+#ldscr .v130-bar-track i{
+  display:block!important;height:100%!important;border-radius:0!important;
+  transition:width .25s ease-out!important;
+  background:linear-gradient(90deg,#cc8312 0%,#eba922 70%,#f8c84a 100%)!important;
+  box-shadow:none!important;
+}
+#ldscr #ldtip{
+  margin:0 auto 20px!important;max-width:540px!important;
+  font-size:13px!important;font-weight:700!important;color:#ffffff!important;
+  line-height:1.55!important;text-shadow:0 1px 6px rgba(0,0,0,.98),0 2px 12px rgba(0,0,0,.85)!important;
+  transition:opacity .25s ease!important;
+}
+#ldscr #ldtip .ld-who{
+  display:block!important;margin-top:4px!important;
+  font-size:12px!important;font-weight:700!important;color:rgba(240,244,250,.92)!important;
+  text-align:left!important;padding-inline-end:10px!important;
+}
+#ldscr .cow-ld-brand{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+  font-size:14px!important;font-weight:900!important;letter-spacing:.6px!important;
+  color:rgba(255,255,255,.94)!important;
+  text-shadow:0 2px 8px rgba(0,0,0,.95)!important;direction:ltr!important;
+}
+#ldscr .cow-ld-brand svg{width:18px;height:14px;fill:#ffffff;opacity:.94;}
+
+/* ===== CALL OF WAR LOGIN SCREEN (#auth) ===== */
+#auth{
+  background:#090d12!important;
+}
+#auth .au-bg{
+  background-color:#090d12!important;
+  background-image:var(--login-bg,url("/assets/img/login_bg_1.webp?v=377"))!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  image-rendering:pixelated!important;
+}
+#auth .au-bg svg.au-warroom-svg{display:none!important}
+#auth .au-tint{
+  background:
+    radial-gradient(ellipse 75% 75% at 50% 48%,rgba(8,12,18,.08) 0%,rgba(5,8,13,.56) 100%),
+    linear-gradient(180deg,rgba(10,14,20,.55) 0%,rgba(10,14,20,.05) 20%,rgba(10,14,20,.14) 76%,rgba(6,9,14,.78) 100%)!important;
+}
+#auth .au-top{
+  position:relative!important;z-index:10!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  width:100%!important;box-sizing:border-box!important;padding:10px 26px!important;
+  background:linear-gradient(180deg,rgba(18,23,30,.95),rgba(12,16,22,.92))!important;
+  border-bottom:2px solid #596472!important;
+  box-shadow:0 4px 18px rgba(0,0,0,.65)!important;
+}
+#auth .au-top::before{
+  content:"★ ستاد جنگ ۱۹۳۹ · WWII STRATEGY";
+  font-size:13.5px;font-weight:900;color:#a5c3fc;letter-spacing:.4px;
+  text-shadow:0 2px 4px rgba(0,0,0,.85);
+}
+#auth #auSwitch{
+  background:linear-gradient(180deg,#3d4652,#272e37)!important;
+  color:#f2efe6!important;border:1.5px solid #758292!important;
+  border-radius:4px!important;padding:5px 18px!important;font-weight:800!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 6px rgba(0,0,0,.5)!important;
+}
+#auth #auSwitch:hover{border-color:#d8b45c!important;color:#fff!important}
+#auth .au-wrap{
+  position:relative!important;z-index:8!important;
+  flex:1!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:12px 14px!important;overflow-y:auto!important;
+}
+/* Call of War brushed-steel riveted military dialog */
+#auth .au-card{
+  background:
+    linear-gradient(180deg,rgba(46,52,60,.94) 0%,rgba(28,33,39,.96) 52%,rgba(20,24,29,.97) 100%)!important;
+  border:2px solid #6e7987!important;
+  border-radius:8px!important;
+  padding:18px 22px 16px!important;
+  box-shadow:
+    0 24px 64px rgba(0,0,0,.88),
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 0 0 2px rgba(10,13,17,.65)!important;
+  color:#f0ece0!important;
+}
+#auth .au-card::before,#auth .au-card::after{
+  width:10px!important;height:10px!important;border-radius:50%!important;
+  border:1.5px solid #2b3138!important;
+  background:radial-gradient(circle at 35% 35%,#b8c3cf,#586370)!important;
+  filter:none!important;box-shadow:0 1px 2px rgba(0,0,0,.8)!important;
+}
+#auth .au-card::before{top:9px!important;right:9px!important}
+#auth .au-card::after{top:9px!important;left:9px!important;bottom:auto!important}
+#auth .au-card-gleam{
+  height:3px!important;
+  background:linear-gradient(90deg,transparent,#d4a843,transparent)!important;
+  animation:none!important;opacity:.85!important;
+}
+#auth .au-cmd-ribbon{
+  border-radius:3px!important;
+  background:rgba(16,20,26,.78)!important;
+  border:1px solid #5b6b8f!important;
+  color:#a2bffb!important;
+}
+#auth input{
+  background:#12161c!important;color:#f5f2e8!important;
+  border:1.5px solid #4d5866!important;border-radius:4px!important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.65)!important;
+}
+#auth input:focus{
+  border-color:#8cb842!important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.65),0 0 0 2px rgba(140,184,66,.28)!important;
+}
+/* Iconic Call of War Olive-Green primary military button */
+#auth .au-btn, #auth button.au-btn, #auth .au-cta, #auth .au-go, #auth .btn.go, #auth button.btn.go, #auth button[type="submit"]{
+  background:linear-gradient(180deg,#779b38 0%,#567524 62%,#455f1b 100%)!important;
+  border:1.5px solid #a4c85e!important;
+  border-radius:4px!important;
+  color:#ffffff!important;font-weight:900!important;letter-spacing:.3px!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.75)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 14px rgba(0,0,0,.55)!important;
+}
+#auth .au-btn:hover, #auth .au-cta:hover, #auth .au-go:hover, #auth .btn.go:hover, #auth button[type="submit"]:hover{
+  filter:brightness(1.08)!important;
+}
+#auth .au-btn.sec, #auth .au-gbtn{
+  background:linear-gradient(180deg,#39424d,#252c34)!important;
+  border:1.5px solid #647080!important;
+  color:#f0ece0!important;
+}
+#auth .au-foot{
+  position:relative!important;z-index:8!important;
+  background:rgba(10,14,20,.78)!important;
+  border-top:1px solid rgba(110,122,138,.35)!important;
+  width:100%!important;box-sizing:border-box!important;text-align:center!important;color:#c2ccd8!important;padding:7px 14px!important;font-size:11.5px!important;
+}
+</style>
+<script id="v347-login-bg-rot">(function(){try{var B=["/assets/img/login_bg_1.webp?v=377","/assets/img/login_bg_2.webp?v=377","/assets/img/login_bg_3.webp?v=377","/assets/img/login_bg_4.webp?v=377"];var k="setad_login_bg_i",prev=-1;try{prev=parseInt(localStorage.getItem(k),10);if(isNaN(prev))prev=-1;}catch(_){}var pool=[];for(var i=0;i<B.length;i++)if(i!==prev)pool.push(i);var pick=pool[Math.floor(Math.random()*pool.length)]||0;try{localStorage.setItem(k,String(pick));}catch(_){}document.documentElement.style.setProperty("--login-bg",'url("'+B[pick]+'")');}catch(_){}})();</script>
+
+
+<style id="v311-ld-boot-guard">body:has(#ldscr:not(.out)) #top,body:has(#ldscr:not(.out)) #gnav{visibility:hidden!important;}</style>
+<div id="ldscr" role="status" aria-live="polite" aria-label="در حال بارگذاری">
+ <div class="ld-bg" id="ldbg"></div>
+ <div id="v130-ld-top">
+  <img class="cow42-logo-img" src="/assets/img/logo_setad_1939.webp?v=377" alt="TAK Squad · ستاد جنگ ۱۹۳۹" draggable="false">
+ </div>
+ <div id="v130-ld-panel">
+  <div class="cow-ld-status"><span>در حال بارگذاری</span><span class="ld-pct" id="ldpct">۰٪</span></div>
+  <div class="v130-bar-wrap">
+   <div class="v130-bar-track"><i id="ldbar" style="width:12%"></i></div>
+  </div>
+  <p class="ld-tip" id="ldtip">در حال بارگذاری نقشه و فرماندهان تاریخی جنگ جهانی دوم…</p>
+  <div class="cow-ld-brand"><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M1 1l5 6-5 6h3.5l5-6-5-6H1zm7.5 0l5 6-5 6H12l5-6-5-6H8.5z"/></svg><span>TAK Squad</span></div>
+ </div>
+</div>
+
+<script>window.BGM=null;</script><script src="/assets/game-mod-1.js?v=377"></script>
+<script id="ml-js">(function(){
+var tpl=null;
+function grab(){var el=document.getElementById('ldscr');if(el&&!tpl){tpl=el.cloneNode(true);tpl.classList.remove('out');tpl.removeAttribute('style')}}
+grab();document.addEventListener('DOMContentLoaded',function(){tpl=null;grab()});
+var TIPS=["یگان‌های موتوری در دشت تندتر و در کوهستان کندتر می‌روند.","توپخانه از روی تپه و کوه ۵۰٪ قوی‌تر شلیک می‌کند.","هر ارتقای هواپیما دایرهٔ بردش را بزرگ‌تر می‌کند.","پیاده‌نظام در جنگل و شهر سخت‌تر شکست می‌خورد.","یک ساعت وقت داری بیشترین خاک را بگیری.","با دیپلماسی پشت جبهه‌ات را امن نگه دار."];
+window.__matchLoad=function(name,id){
+ if(!tpl||window.__NOML||document.getElementById('ldscr'))return;
+ var el=tpl.cloneNode(true);el.classList.add('ml');
+ var lbl=el.querySelector('.ld-lbl');if(lbl)lbl.innerHTML=name?'آماده‌سازی نبرد · <b>'+name+'</b>':'بارگذاری نبرد';
+ var tip=el.querySelector('#ldtip');if(tip){tip.style.opacity=1;tip.style.transition='opacity .25s';var ti=Math.floor(Math.random()*TIPS.length);tip.textContent=TIPS[ti];var tv=setInterval(function(){if(!el.parentNode)return clearInterval(tv);ti=(ti+1)%TIPS.length;tip.style.opacity=0;setTimeout(function(){tip.textContent=TIPS[ti];tip.style.opacity=1},250)},1400)}
+ var bar=el.querySelector('#ldbar'),pc=el.querySelector('#ldpct');
+ document.body.appendChild(el);
+ var t0=Date.now(),D=2600,lt=Date.now();
+ var iv=setInterval(function(){var nw=Date.now();if(nw-lt>250)t0+=nw-lt;lt=nw;var f=Math.min(1,(Date.now()-t0)/D),v=Math.round(100*(1-Math.pow(1-f,1.7)));if(bar)bar.style.width=v+'%';if(pc)pc.textContent=String(v).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})+'٪';
+  if(f>=1){clearInterval(iv);el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},900)}},60);
+};
+})();</script>
+<link rel="stylesheet" href="/assets/fonts.css?v=377"><link rel="stylesheet" href="/assets/game.css?v=377">
+<link rel="stylesheet" href="/assets/game-mobile-v377.css?v=377">
+
+<div id="app" class="intro" dir="rtl" lang="fa">
+  <canvas id="mapBase" aria-hidden="true"></canvas>
+  <canvas id="map" role="img" aria-label="نقشهٔ اروپا در سال ۱۹۳۹"></canvas>
+  <div id="vig" aria-hidden="true"></div>
+  <header id="top">
+    <button class="who" id="who" data-act="modal:ranks" title="پروفایل فرمانده"></button>
+    <button class="ideo-b" id="ideoBadge" hidden style="display:none!important" type="button"></button>
+    <div class="top-cow" id="cowTopBtns">
+      <button class="cow-pill bp" id="bpTopBtn" data-act="modal:bpass" type="button" title="بتل پس فصل و جوایز"><span class="pill-ic" style="display:inline-flex;align-items:center;justify-content:center"><img class="pill-px-ic bp-px-ic" src="/assets/img/ui_icons/ic_bpass_normandy_anim.webp?v=377" alt="بتل پس نرماندی"></span><span class="pill-tx">بتل پس</span><em class="pill-lv" id="bpLvBadge"></em><i class="pill-dot" id="bpDot" hidden></i></button>
+      <button class="cow-pill ms" id="msTopBtn" data-act="modal:missions" type="button" title="مأموریت‌های روزانه"><span class="pill-ic"><img class="pill-px-ic" src="/assets/img/ui_icons/ic_missions_anim.webp?v=377" alt="مأموریت‌ها"></span><span class="pill-tx">مأموریت‌ها</span><i class="pill-dot" id="msDot" hidden></i></button>
+      <button class="cow-pill ev" id="evTopBtn" data-act="modal:events" type="button" title="رویدادهای عملیات نبرد و امتیازها"><span class="pill-ic"><img class="pill-px-ic" src="/assets/img/ui_icons/ic_events_anim.webp?v=377" alt="رویدادها"></span><span class="pill-tx">رویدادها</span><em class="pill-lv" id="evPtBadge">۰</em><i class="pill-dot" id="evDot" hidden></i></button>
+    </div>
+    <div class="clock">
+      <button type="button" id="dnBtn" class="dn-day" title="چرخه شب و روز و چراغ شهرها (کلید N)"><span class="dn-ic" id="dnIc"><img class="dn-px-ic" id="dnIcImg" src="/assets/img/ui_icons/ic_dn_day_anim.webp?v=377" alt="روز"></span><span class="dn-tx" id="dnTx">روز</span></button>
+      <div id="date" class="num"></div>
+    </div>
+    <div id="res" class="num"></div>
+    <div id="quick"></div>
+  </header>
+  <nav id="menu" aria-label="فهرست"></nav>
+  <aside id="panel" hidden aria-label="پرونده"></aside>
+  <section id="armybar" hidden aria-label="یگان انتخاب‌شده"></section>
+  <nav id="gens" hidden aria-label="ژنرال‌ها"></nav>
+  <div id="hint" hidden></div>
+  <div id="coach" hidden></div>
+  <div id="corner"><div id="zoom"></div><div id="mapfilter" role="group" aria-label="حالت نمایش نقشه"></div></div>
+  <div id="speedDock" role="region" aria-label="سرعت بازی"><span class="spd-lbl">سرعت</span><div class="speed" id="speed" role="group" aria-label="سرعت بازی"></div></div>
+  <div id="tip" hidden></div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal" hidden></div>
+  <div id="over" hidden></div>
+  <div id="start" hidden></div>
+</div>
+<script src="/assets/map-data.js?v=377"></script>
+<script src="/assets/game.js?v=377"></script>
+
+<script>(function(){var t=document.getElementById('top');if(!t)return;function f(){if(innerWidth<=820||innerHeight<=500){var r=t.getBoundingClientRect();document.documentElement.style.setProperty('--hdr',Math.round(r.bottom)+'px')}}if(window.ResizeObserver)new ResizeObserver(f).observe(t);addEventListener('resize',f);f()})();
+;(function(){var app=document.getElementById('app');if(!app||document.getElementById('gnav'))return;
+var src=function(a){var b=document.querySelector('#menu [data-act="'+a+'"]');return (b&&(b.querySelector('img,svg'))?b.querySelector('img,svg').outerHTML:'')};
+var items=[['modal:diplo','دیپلماسی'],['modal:forces','نیروها'],['modal:cities','شهرها'],['modal:market','اقتصاد'],['modal:tech','پژوهش']];
+var n=document.createElement('nav');n.id='gnav';n.setAttribute('aria-label','منوی بازی');
+n.innerHTML=items.map(function(x){return "<button data-act='"+x[0]+"'>"+src(x[0])+"<span>"+x[1]+"</span></button>"}).join('')+"<button id='gnavMore' data-act='menuToggleProxy'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M4 7h16M4 12h16M4 17h16'/></svg><span>بیشتر</span><i class='gbadge' hidden></i></button>";
+app.appendChild(n);
+n.querySelector('#gnavMore').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var t=document.getElementById('menuToggle');if(t)t.click()},true);
+setInterval(function(){if(document.hidden||!app||app.classList.contains('intro'))return;var nb=document.getElementById('newsBadge'),g=n.querySelector('.gbadge');if(nb&&g){g.hidden=nb.hidden;g.textContent=nb.textContent}},2000);
+})();
+</script><script id="gm77js">(function(){var mq=matchMedia('(max-width:820px),(max-height:500px)');function fix(){var m=document.getElementById('modal');if(!m||m.hidden)return;var s=m.querySelector('.sheet');if(!s)return;var has=[].some.call(s.querySelectorAll('[data-act="closeModal"]:not(.m77x)'),function(e){var r=e.getBoundingClientRect();return r.width>4&&r.height>4});var mine=s.querySelector('.m77x');if(!mq.matches||has){if(mine)mine.remove();return}if(!mine){var b=document.createElement('button');b.className='m77x';b.type='button';b.setAttribute('data-act','closeModal');b.setAttribute('aria-label','بستن');b.textContent='×';s.appendChild(b)}}
+function start(){var m=document.getElementById('modal');if(!m){setTimeout(start,500);return}new MutationObserver(fix).observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});fix();mq.addEventListener&&mq.addEventListener('change',fix)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
+</script><script id="pf78who">document.addEventListener("click",function(e){var w=e.target.closest&&e.target.closest("#who");if(!w||typeof window.__openHubModal!=="function")return;if(window.__openHubModal("profile")){e.stopPropagation();e.preventDefault()}},true);</script><script>
+window.__lobbySfx=(function(){var ac=null,out=null,nb=null,last={};
+function en(){if(ac)return true;var A=window.AudioContext||window.webkitAudioContext;if(!A)return false;try{ac=new A()}catch(e){return false}
+var comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;out=ac.createGain();out.connect(comp);comp.connect(ac.destination);
+nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);var d=nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;return true}
+function vol(){try{if(typeof SFX!=="undefined"&&SFX.get){var g=SFX.get();if(!g.sfx)return 0;return g.vol}}catch(e){}return .7}
+function env(g,t,a,peak,dur){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+dur)}
+function tone(type,f0,f1,t,a,dur,v,dest){var o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur);env(g,t,a,v,dur);o.connect(g);g.connect(dest||out);o.start(t);o.stop(t+dur+.05)}
+function noise(t,dur,v,type,f0,f1,q){var s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;f.type=type||"bandpass";f.frequency.setValueAtTime(f0||1000,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);f.Q.value=q||1;env(g,t,.004,v,dur);s.connect(f);f.connect(g);g.connect(out);s.start(t);s.stop(t+dur+.05)}
+var S={
+hover:function(t){tone("sine",2300,2100,t,.002,.04,.035)},
+click:function(t){noise(t,.035,.22,"highpass",2600,0,.7);tone("triangle",1500,900,t,.002,.05,.12)},
+tab:function(t){tone("triangle",660,620,t,.002,.06,.14);tone("triangle",990,940,t+.045,.002,.07,.12);noise(t,.03,.12,"highpass",3000)},
+open:function(t){noise(t,.28,.2,"bandpass",350,2600,1.2);tone("sine",110,70,t,.005,.18,.18)},
+close:function(t){noise(t,.2,.16,"bandpass",2400,420,1.2);tone("sine",300,160,t+.02,.004,.12,.08)},
+coin:function(t){tone("square",1318,1318,t,.002,.07,.07);tone("square",1760,1760,t+.07,.002,.32,.08);tone("sine",3520,3520,t+.07,.002,.25,.04)},
+reward:function(t){[523,659,784,1046].forEach(function(f,i){tone("triangle",f,f,t+i*.075,.004,.35,.16);tone("sine",f*2,f*2,t+i*.075,.004,.25,.05)});noise(t+.25,.6,.06,"highpass",6000,9000,.5)},
+pack:function(t){tone("sine",130,45,t,.004,.35,.45);noise(t,.12,.25,"lowpass",900,200,.8);noise(t+.12,.22,.18,"highpass",2500,6000,.6);[784,988,1318,1568].forEach(function(f,i){tone("triangle",f,f,t+.25+i*.06,.003,.3,.1)})},
+deny:function(t){tone("square",190,170,t,.004,.09,.06);tone("square",150,140,t+.11,.004,.12,.06)},
+battle:function(t){[196,293.7,392].forEach(function(f,i){tone("sawtooth",f,f,t+i*.11,.01,.28,.07);tone("sine",f/2,f/2,t+i*.11,.01,.3,.1)});noise(t+.33,.25,.2,"bandpass",1800,700,.8);tone("sine",90,45,t+.33,.004,.4,.35)},
+notify:function(t){tone("sine",880,880,t,.004,.12,.12);tone("sine",1320,1320,t+.1,.004,.22,.12)},
+level:function(t){[392,523,659,784,1046].forEach(function(f,i){tone("triangle",f,f,t+i*.09,.004,.45,.15);tone("sawtooth",f/2,f/2,t+i*.09,.01,.3,.03)});tone("sine",1568,1568,t+.45,.01,.9,.07)},
+toggle:function(t){tone("square",900,1200,t,.002,.05,.05)},
+slide:function(t){noise(t,.16,.12,"bandpass",900,1800,1.5)}
+};
+var GAP={hover:.07,click:.04,tab:.05,open:.12,close:.1,toggle:.04,slide:.08};
+return function(name,v){var V=vol();if(!V||!S[name])return;if(!en())return;if(ac.state!=="running"){try{ac.resume()}catch(e){}}
+var now=performance.now()/1000;if(last[name]&&now-last[name]<(GAP[name]||.15))return;last[name]=now;out.gain.value=Math.min(1,V*(v===void 0?1:v));try{S[name](ac.currentTime+.005)}catch(e){}}})();
+
+(function(){if(window.__lsHook)return;window.__lsHook=1;
+var P=function(n){var st=document.getElementById("start");if(!st||st.hidden)return;try{if(window.__lobbySfx){window.__lobbySfx(n);return}parent.postMessage({hub:1,act:"sfx",arg:n},"*")}catch(e){}};
+var SEL='button,a,[role="button"],[role="tab"],[data-act],[onclick],.btn,.tab,.chip,.card,.slot,.pack,.gcard,.sitem,.day,.rw,.tk-it,.bigplay,input[type="checkbox"],input[type="range"],select,summary,label';
+function txt(el){var s="";for(var e=el,k=0;e&&k<4;e=e.parentElement,k++){s+=" "+(e.className&&e.className.baseVal===undefined?e.className:"")+" "+(e.id||"")+" "+(e.getAttribute&&((e.getAttribute("data-act")||"")+" "+(e.getAttribute("aria-label")||"")))}return s.toLowerCase()}
+function kind(el){var t=txt(el),label=(el.textContent||"").trim();
+if(el.disabled||el.getAttribute("aria-disabled")==="true"||/\bdisabled\b|\blocked\b/.test(t))return"deny";
+if(el.tagName==="INPUT"&&el.type==="range")return"slide";
+if(el.tagName==="INPUT"||/toggle|switch/.test(t))return"toggle";
+if(/\bx\b|close|back|cancel|dismiss/.test(t)||label==="×"||label==="✕")return"close";
+if(/\bmbtn\b|\btabs?\b|\bnav\b/.test(t)||el.getAttribute("role")==="tab")return"tab";
+if(/play|battle|fight|match|start|bigplay|find|lbok|lbnew/.test(t)||/نبرد|شروع|بازی کن|جنگ/.test(label))return"battle";
+if(/pack|slot|chest|open-pack/.test(t))return"pack";
+if(/buy|shop|cost|price|purchase|sitem/.test(t)||/خرید/.test(label))return"coin";
+if(/claim|reward|collect|\brw\b|\bday\b|bp-/.test(t)||/دریافت|جایزه/.test(label))return"reward";
+if(/tab|nav|menu|mbar/.test(t)||el.getAttribute("role")==="tab")return"tab";
+return"click"}
+var hov=null;
+document.addEventListener("pointerover",function(e){var el=e.target.closest&&e.target.closest(SEL);if(!el||el===hov)return;hov=el;if(e.pointerType==="mouse")P("hover")},true);
+document.addEventListener("pointerdown",function(e){var el=e.target.closest&&e.target.closest(SEL);if(el)P(kind(el))},true);
+var OPEN=/(^|\s)(ovl|modal|sheet|popup|dialog|overlay|drawer)(\s|$)/,TOAST=/(^|\s)(toast|notice|snack)/,RW=/(reward|levelup|lvlup|unlock|win)/;
+var lastOpen=0;
+var _sfxMo=new MutationObserver(function(ms){var now=Date.now();for(var i=0;i<ms.length;i++){var m=ms[i];
+if(m.type==="attributes"){var el=m.target;if(m.attributeName==="hidden"&&!el.hidden&&OPEN.test(el.className||"")&&now-lastOpen>150){lastOpen=now;P("open")}continue}
+for(var j=0;j<m.addedNodes.length;j++){var n=m.addedNodes[j];if(n.nodeType!==1)continue;var c=(typeof n.className==="string"?n.className:"");
+if(RW.test(c)){P("level");return}if(OPEN.test(c)&&now-lastOpen>150){lastOpen=now;P("open");return}if(TOAST.test(c)){P("notify");return}}}});
+['modal','over','toasts','lvlup'].forEach(function(id){var x=document.getElementById(id);if(x)_sfxMo.observe(x,{childList:true,attributes:true,attributeFilter:["hidden"]})});
+})();
+</script>
+<script>
+(()=>{const $=q=>document.querySelector(q);let lastI="";
+function ideo(){try{if(typeof G==="undefined"||!G||!G.player||!NATIONS[G.player])return;const id=G.player,k=NATIONS[id].ideo,key=id+"|"+k;if(key===lastI)return;lastI=key;const el=$("#ideoBadge");if(!el)return;const _ideoLogos={
+  fas:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a3d42"/><stop offset="100%" stop-color="#17191c"/></linearGradient></defs><path d="M32 4 L56 13 V33 C56 47 45 56 32 60 C19 56 8 47 8 33 V13 Z" fill="url(#g1)" stroke="#d9b45a" stroke-width="3"/><path d="M16 24 L28 28 L32 16 L36 28 L48 24 L42 35 L46 42 L32 37 L18 42 L22 35 Z" fill="#f0cf72" stroke="#131622" stroke-width="1.4"/><circle cx="32" cy="46" r="5" fill="#d94436" stroke="#f0cf72" stroke-width="1.5"/></svg>'),
+  dem:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b5a94"/><stop offset="100%" stop-color="#122742"/></linearGradient></defs><path d="M32 4 L56 13 V33 C56 47 45 56 32 60 C19 56 8 47 8 33 V13 Z" fill="url(#g2)" stroke="#e6c873" stroke-width="3"/><polygon points="32,14 36.5,25.5 49,26 39,33.5 42.5,46 32,38.5 21.5,46 25,33.5 15,26 27.5,25.5" fill="#ffe48c" stroke="#122742" stroke-width="1.3"/></svg>'),
+  com:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9e261f"/><stop offset="100%" stop-color="#4d100c"/></linearGradient></defs><path d="M32 4 L56 13 V33 C56 47 45 56 32 60 C19 56 8 47 8 33 V13 Z" fill="url(#g3)" stroke="#f2c961" stroke-width="3"/><circle cx="32" cy="32" r="14" fill="none" stroke="#ffd966" stroke-width="3.5" stroke-dasharray="6 4"/><polygon points="32,20 35,28.5 44,29 36.8,34 39.5,42.5 32,37.2 24.5,42.5 27.2,34 20,29 29,28.5" fill="#ffd966"/></svg>')
+};
+const ic=_ideoLogos[k]||_ideoLogos.dem;el.className="ideo-b id-"+k;el.innerHTML='<img class="id-logo" alt="" src="'+ic+'"><span class="id-tx"><small>ایدئولوژی</small><b>'+(IDEO[k]?IDEO[k].n:"")+"</b></span>";el.title="ایدئولوژی کشور: "+(IDEO[k]?IDEO[k].n:"")+(IDEO[k]?" — "+IDEO[k].d:"")}catch(e){}}
+setInterval(()=>{const app=$("#app");if(app&&!app.classList.contains("intro"))ideo()},1200)})();
+</script>
+<div id="auth" aria-modal="true" role="dialog" aria-label="ورود به ستاد جنگ ۱۹۳۹">
+ <div class="au-bg">
+  
+  <div class="au-embers">
+    <i class="au-ember" style="--x:8%;--sz:4px;--dur:14.9s;--del:-2.6s;--sw:24px"></i>
+    <i class="au-ember" style="--x:18%;--sz:5px;--dur:17.8s;--del:-8.2s;--sw:-18px"></i>
+    <i class="au-ember" style="--x:29%;--sz:3px;--dur:13.9s;--del:-5.3s;--sw:30px"></i>
+    <i class="au-ember" style="--x:42%;--sz:5px;--dur:19.4s;--del:-11.8s;--sw:-24px"></i>
+    <i class="au-ember" style="--x:56%;--sz:4px;--dur:16.1s;--del:-1.4s;--sw:22px"></i>
+    <i class="au-ember" style="--x:70%;--sz:4px;--dur:17.0s;--del:-7.0s;--sw:-16px"></i>
+    <i class="au-ember" style="--x:82%;--sz:5px;--dur:15.5s;--del:-3.9s;--sw:20px"></i>
+    <i class="au-ember" style="--x:93%;--sz:4px;--dur:18.2s;--del:-9.1s;--sw:-20px"></i>
+  </div>
+</div><div class="au-tint"></div>
+ <div class="au-top"><button type="button" id="auSwitch">ورود</button></div>
+ <div class="au-wrap"><div class="au-card" id="auCard"></div></div>
+ <div class="au-foot">© ۲۰۲۶ TAK Squad · ستاد جنگ ۱۹۳۹</div>
+</div>
+<script id="auth-js" src="/assets/game-mod-2.js?v=377"></script>
+<script id="v357-ww2-login-bg-js" src="/assets/ww2-login-bg.js?v=377"></script>
+<script id="gyd-js">(function(){
+var mq=matchMedia('(min-width: 900px) and (min-height: 560px)');
+function txt(el){return el?el.textContent.trim():''}
+function kv(l,v,cls){return '<div class="kv'+(cls?' '+cls:'')+'"><span>'+l+'</span><b class="num">'+v+'</b></div>'}
+function build(bar){var gy=bar.querySelector(':scope > .gy');if(!gy||!mq.matches)return;
+ var card=gy.querySelector('.gy-card'),m=gy.querySelector('.gy-m');if(!card||!m)return;
+ var nm=txt(m.querySelector('.nm')),tags=[].map.call(m.querySelectorAll('header .tg'),function(t){return t.textContent.trim()}).join(' · ');
+ var st=m.querySelectorAll('.gy-st > span'),ord=m.querySelector('.gy-ord'),acts=m.querySelector('.gy-acts');
+ var nav=m.querySelector('header nav');var prev=nav&&nav.querySelector('[data-act="cycleGen:-1"]'),next=nav&&nav.querySelector('[data-act="cycleGen:1"]'),goto=nav&&nav.querySelector('[data-act=goto]'),cl=nav&&nav.querySelector('[data-act=close]');
+ var roleTxt=txt(card.querySelector('.gy-bk .gy-role'));
+ var skEls=card.querySelectorAll('.gy-bk .gy-sk'),zs=card.querySelectorAll('.gy-bk .z');
+ var sv=function(i){var b=st[i]&&st[i].querySelector('b');return b?b.innerHTML:'—'};
+ var cap=st[1],bar2=cap&&cap.querySelector('i');
+ var skHtml=[].map.call(skEls,function(s){
+   var ic=s.dataset.ic||'',snm=s.dataset.nm||txt(s.querySelector('span')),sval=s.dataset.val||txt(s.querySelector('em')),sd=s.dataset.desc||'';
+   return '<div class="gyd-skrow">'+(ic?'<img class="gyd-si" alt="" src="'+ic+'">':'')+'<div><div class="gyd-sktop"><b>'+snm+'</b><em>'+sval+'</em></div>'+(sd?'<small>'+sd+'</small>':'')+'</div></div>';
+ }).join('');
+ var zones=[].map.call(zs,function(z){return '<div class="gyd-z '+z.className.replace('z ','')+'">'+z.innerHTML+'</div>'}).join('');
+ var _flImg=(typeof G!=="undefined"&&G&&G.player&&typeof ART!=="undefined"&&ART.flagURL)?'<img class="flag" alt="" src="'+ART.flagURL(G.player)+'">':"";
+ var _nfl=(typeof G!=="undefined"&&G&&G.player&&typeof ART!=="undefined"&&ART.flagBigURL)?ART.flagBigURL(G.player):"";
+ var _ifl=(typeof G!=="undefined"&&G&&G.player&&typeof ART!=="undefined"&&ART.ideoFlagURL)?ART.ideoFlagURL(G.player):"";
+ var html='<div class="ab-acts cow-acts gyd-acts"></div><div class="ab-card cow-ab gyd" style="--nflag:url('+_nfl+');--iflag:url('+_ifl+');'+(gy.getAttribute('style')||'')+'"><aside class="cow-gen-slot gyd-pic"></aside><div class="cow-main"><header class="cow-head"><div class="cow-hflag">'+_flImg+'</div><div class="cow-banner"><div class="cow-titles"><h2>'+nm+'</h2><small>'+(roleTxt?roleTxt+(tags?' · '+tags:''):tags)+'</small></div></div><div class="cow-tools gyd-tools"></div></header><div class="cow-body gyd-body">'+
+  '<div class="ab-box"><h3>ستاد و ظرفیت</h3>'+kv('ارتش‌ها',sv(0))+'<div class="kv"><span>ظرفیت مجاز</span><b class="num">'+sv(1)+'</b></div>'+(bar2?'<div class="gyd-bar">'+bar2.outerHTML+'</div>':'')+kv('سلامت نیرو',sv(2))+kv('پیروزی',sv(4))+'</div>'+
+  '<div class="ab-box gyd-skills-box"><h3>مهارت‌های فرمانده</h3>'+(skHtml||'<p>مهارت ویژه ثبت نشده است</p>')+'</div>'+
+  '<div class="ab-box"><h3>اقلیم و ویژگی</h3>'+(zones||'<p>زمین تخصصی ندارد</p>')+'</div>'+
+  '<div class="ab-box cow-col-act"><h3>فعالیت و فرمان</h3><p class="cow-stxt">'+(ord?ord.innerHTML:'—')+'</p></div>'+
+ '</div></div></div>';
+ var keep=document.createDocumentFragment();keep.appendChild(card);var actsEl=acts;var hoi4El=gy.querySelector('.gy-hoi4');
+ bar.innerHTML=html;bar.classList.add('gyd-on');
+ var head=bar.querySelector('.gyd-tools')||bar.querySelector('.ab-head');if(head){if(prev){prev.className='cow-tbtn';head.appendChild(prev)}if(next){next.className='cow-tbtn';head.appendChild(next)}if(goto){goto.className='cow-tbtn';goto.innerHTML='📌';head.appendChild(goto)}if(cl){cl.className='cow-tbtn';cl.textContent='×';head.appendChild(cl)}}
+ bar.querySelector('.gyd-pic').appendChild(keep);
+ if(actsEl)[].slice.call(actsEl.children).forEach(function(b){bar.querySelector('.gyd-acts').appendChild(b)});if(hoi4El){var _gc=bar.querySelector('.ab-card.gyd');if(_gc)bar.insertBefore(hoi4El,_gc);else bar.appendChild(hoi4El);}
+}
+function scan(){var bar=document.getElementById('armybar');if(!bar)return;if(!bar.querySelector(':scope > .gy'))bar.classList.toggle('gyd-on',!!bar.querySelector('.gyd'));else build(bar)}
+var _ab=document.getElementById('armybar');
+if(_ab)new MutationObserver(function(){scan()}).observe(_ab,{childList:true});
+mq.addEventListener&&mq.addEventListener('change',scan);
+})();</script><script id="detail-js">(function(){
+ 
+const N=256;let CM=null,cmOK=false,cmCv=null;const cmIm=new Image;cmIm.onload=()=>{cmCv=document.createElement("canvas");cmCv.width=cmIm.naturalWidth;cmCv.height=cmIm.naturalHeight;cmCv.getContext("2d").drawImage(cmIm,0,0);CM=cmCv.getContext("2d",{willReadFrequently:true});cmOK=true};cmIm.src=window.__CLASSMAP;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function vnoise(cells){const g=new Float32Array(cells*cells);for(let i=0;i<g.length;i++)g[i]=rnd()*2-1;const o=new Float32Array(N*N),cs=N/cells;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const gx=x/cs,gy=y/cs,x0=Math.floor(gx),y0=Math.floor(gy),fx=gx-x0,fy=gy-y0,sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy);const a=g[(y0%cells)*cells+x0%cells],b=g[(y0%cells)*cells+(x0+1)%cells],c=g[((y0+1)%cells)*cells+x0%cells],d=g[((y0+1)%cells)*cells+(x0+1)%cells];o[y*N+x]=(a+(b-a)*sx)+((c+(d-c)*sx)-(a+(b-a)*sx))*sy}return o}
+function fbm(list){const o=new Float32Array(N*N);let amp=1;for(const c of list){const v=vnoise(c);for(let i=0;i<o.length;i++)o[i]+=v[i]*amp;amp*=.55}return o}
+const grain=fbm([64,128]);const mid=fbm([8,16,32]);
+ 
+const snow=new Float32Array(N*N);{const w=fbm([16,32]);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;const d=Math.sin(2*Math.PI*(4*x+2*y)/N+w[i]*3.2);snow[i]=10+d*14*(.6+.4*w[i])+mid[i]*5+grain[i]*3}for(let k=0;k<1400;k++){const x=rnd()*N|0,y=rnd()*N|0;snow[y*N+x]+=38;snow[y*N+(x+1)%N]+=14}}
+ 
+const forest=new Float32Array(N*N);{for(let i=0;i<forest.length;i++)forest[i]=-26;for(let k=0;k<1500;k++){const cx=rnd()*N,cy=rnd()*N,r=2.2+rnd()*2.6;for(let dy=-6;dy<=6;dy++)for(let dx=-6;dx<=6;dx++){const d=Math.hypot(dx,dy)/r;if(d>1)continue;const x=((cx+dx)%N+N)%N|0,y=((cy+dy)%N+N)%N|0,i=y*N+x;const lit=(-dx-dy)/(r*1.4);const v=8+18*lit*(1-d)-12*d;if(v>forest[i])forest[i]=v}}for(let i=0;i<forest.length;i++)forest[i]+=grain[i]*6}
+ 
+const sand=new Float32Array(N*N);{const w=fbm([8,16]);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;sand[i]=Math.sin(2*Math.PI*(7*x+3*y)/N+w[i]*5)*16+grain[i]*10}}
+const ground=new Float32Array(N*N);for(let i=0;i<ground.length;i++)ground[i]=grain[i]*11+mid[i]*7;function lit(a,s2){const o=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,l=y*N+(x+N-1)%N,u=((y+N-1)%N)*N+x;o[i]=a[i]+(a[i]-a[l]+a[i]-a[u])*s2}return o}const snowL=lit(snow,.9),forestL=lit(forest,.6),sandL=lit(sand,1.1),groundL=lit(ground,1.4);
+let tmp=null,tctx=null,ov=null,octx=null;
+window.__detail=function(c,x0,y0,x1,y1,e,k){if(!cmOK)return;e=e*.5;const w=Math.max(1,Math.round((x1-x0)*e)),h=Math.max(1,Math.round((y1-y0)*e));if(w>1400||h>1400)return;
+ if(!tmp){tmp=document.createElement("canvas");tctx=tmp.getContext("2d",{willReadFrequently:true});ov=document.createElement("canvas");octx=ov.getContext("2d")}
+ if(tmp.width!==w||tmp.height!==h){tmp.width=w;tmp.height=h;ov.width=w;ov.height=h}
+ const cs=cmCv.width/MAP.W;tctx.imageSmoothingEnabled=true;tctx.clearRect(0,0,w,h);tctx.drawImage(cmCv,x0*cs,y0*cs,(x1-x0)*cs,(y1-y0)*cs,0,0,w,h);
+ const W=tctx.getImageData(0,0,w,h).data,img=octx.createImageData(w,h),D=img.data;
+ const TS=5.5,AMP=Math.min(2.6,.9+k*.32); 
+ for(let j=0;j<h;j++){const wy=y0+(j+.5)/e,ty=((Math.floor(wy*TS)%N)+N)%N*N;for(let i=0;i<w;i++){const p=(j*w+i)*4,wx=x0+(i+.5)/e,t=ty+(((Math.floor(wx*TS))%N)+N)%N;
+  const sn=W[p]/255,fo=W[p+1]/255,bb=W[p+2],land=bb>=128?1:bb/128,de=bb>=128?(bb-128)/127:0;const rest=Math.max(0,land-sn-fo-de);
+  const v=128+AMP*(snowL[t]*sn+forestL[t]*fo*1.15+sandL[t]*de+groundL[t]*rest+ground[t]*.3*(1-land));
+  D[p]=D[p+1]=D[p+2]=v<0?0:v>255?255:v;D[p+3]=255}}
+ octx.putImageData(img,0,0);c.save();c.globalCompositeOperation="multiply";c.globalAlpha=Math.min(.22,(k-1.1)*.28);c.imageSmoothingEnabled=true;c.drawImage(ov,x0,y0,x1-x0,y1-y0);c.restore()};
+})();</script><script>(function(){if(!("serviceWorker" in navigator)||!/^https?:$/.test(location.protocol))return;addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});var dp=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;window.__installPrompt=function(){if(!dp)return false;dp.prompt();dp=null;return true}})})();</script>
+
+<script id="v192-menubp-js" src="/assets/game-mod-3.js?v=377"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script id="v47-gxr-perf-js">
+(function(){
+  var obs=null,scrT=0,bound=false;
+  function wire(){
+    var mod=document.getElementById("modal");if(!mod)return;
+    var grid=mod.querySelector(".gxr-grid");if(!grid)return;
+    if(obs)obs.disconnect();
+    var cards=grid.querySelectorAll(".gxr-c");
+    if("IntersectionObserver" in window){
+      obs=new IntersectionObserver(function(es){
+        for(var i=0;i<es.length;i++)es[i].target.classList.toggle("in-view",es[i].isIntersecting);
+      },{rootMargin:"120px 0px",threshold:0.01});
+      for(var j=0;j<cards.length;j++){if(j<12)cards[j].classList.add("in-view");obs.observe(cards[j])}
+    }else{for(var k=0;k<cards.length;k++)cards[k].classList.add("in-view")}
+    if(!bound){
+      bound=true;
+      mod.addEventListener("scroll",function(){
+        var g=mod.querySelector(".gxr-grid");if(!g)return;
+        g.classList.add("is-scrolling");
+        window.__cgScrollUntil=performance.now()+180;
+        clearTimeout(scrT);
+        scrT=setTimeout(function(){var g2=mod.querySelector(".gxr-grid");if(g2)g2.classList.remove("is-scrolling")},160);
+      },{passive:true,capture:true});
+    }
+  }
+  function initObs(){
+    var mod=document.getElementById("modal");
+    if(!mod)return;
+    wire();
+    if(typeof MutationObserver==="function")new MutationObserver(wire).observe(mod,{childList:true,subtree:true});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initObs);else initObs();
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script id="v113-cow-mobile-tablet-js">
+(function(){
+  const MQ = () => window.innerWidth <= 1024 || window.innerHeight <= 500;
+  let mktResIdx = 0;
+  let rsInCatView = true;
+
+  function syncTopHeight(){
+    const top = document.getElementById("top");
+    if(!top) return;
+    const r = top.getBoundingClientRect();
+    if(r && r.height > 28){
+      const h = Math.ceil(r.height) + "px";
+      document.documentElement.style.setProperty("--top-h", h);
+      document.documentElement.style.setProperty("--hdr", h);
+    }
+  }
+
+  function syncNavAndModals(){
+    syncTopHeight();
+    const modal = document.getElementById("modal");
+    const gnav = document.getElementById("gnav");
+    const open = modal && !modal.hidden;
+    const sheet = open ? modal.querySelector(".sheet") : null;
+
+     
+    if(gnav){
+      let activeAct = "";
+      if(sheet){
+        if(sheet.classList.contains("v87-dip")) activeAct = "modal:diplo";
+        else if(sheet.classList.contains("forces") || sheet.classList.contains("cityw")) activeAct = "modal:forces";
+        else if(sheet.classList.contains("provadmin")) activeAct = "modal:cities";
+        else if(sheet.classList.contains("v87-mkt")) activeAct = "modal:market";
+        else if(sheet.classList.contains("v87-rs")) activeAct = "modal:tech";
+      }
+      gnav.querySelectorAll("button").forEach(b => {
+        b.classList.toggle("on", !!activeAct && b.getAttribute("data-act") === activeAct);
+      });
+      const rsBtn = gnav.querySelector('button[data-act="modal:tech"]');
+      if(rsBtn && typeof G !== "undefined" && G && G.nat && G.nat[G.player]){
+        let bdg = rsBtn.querySelector(".gbadge-rs");
+        if(!bdg){ bdg = document.createElement("i"); bdg.className = "gbadge-rs"; rsBtn.appendChild(bdg); }
+        const used = (G.nat[G.player].rs || []).filter(Boolean).length;
+        const free = Math.max(0, 2 - used);
+        bdg.hidden = free === 0;
+        bdg.textContent = String(free);
+      }
+    }
+
+    if(!sheet || !MQ()) return;
+
+     
+    if(sheet.classList.contains("v87-mkt")){
+      const grid = sheet.querySelector(".v87-mgrid");
+      if(grid && !sheet.querySelector(".v113-mkt-rtabs")){
+        const cols = [...grid.querySelectorAll(".v87-mcol")];
+        if(cols.length){
+          if(mktResIdx >= cols.length) mktResIdx = 0;
+          const bar = document.createElement("div");
+          bar.className = "v113-mkt-rtabs";
+          cols.forEach((col, idx) => {
+            const hd = col.querySelector(".v87-mcol-head");
+            const img = hd && hd.querySelector("img") ? hd.querySelector("img").outerHTML : "";
+            const nm = hd && hd.querySelector("b") ? hd.querySelector("b").textContent : "";
+            const sm = hd && hd.querySelector("small") ? hd.querySelector("small").textContent.split("·")[0].replace(/[()]/g, "").trim() : "";
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.innerHTML = img + "<span>" + nm + "</span>" + (sm ? "<small>" + sm + "</small>" : "");
+            btn.classList.toggle("on", idx === mktResIdx);
+            col.classList.toggle("v113-active", idx === mktResIdx);
+            btn.addEventListener("click", () => {
+              mktResIdx = idx;
+              bar.querySelectorAll("button").forEach((x, j) => x.classList.toggle("on", j === idx));
+              cols.forEach((c, j) => c.classList.toggle("v113-active", j === idx));
+            });
+            bar.appendChild(btn);
+          });
+          grid.parentElement.insertBefore(bar, grid);
+        }
+      }
+    }
+
+     
+    if(sheet.classList.contains("v87-rs") && !sheet.dataset.v113rs){
+      sheet.dataset.v113rs = "1";
+      const head = sheet.querySelector("header.v87-head");
+      const wrap = sheet.querySelector(".v87-rs-wrap");
+      if(head && wrap){
+        const backBtn = document.createElement("button");
+        backBtn.type = "button";
+        backBtn.className = "v113-rs-back";
+        backBtn.textContent = "دسته‌ها ◂";
+        backBtn.addEventListener("click", () => {
+          rsInCatView = true;
+          sheet.classList.add("v113-catview");
+        });
+        head.appendChild(backBtn);
+
+        const slotsWrap = document.createElement("div");
+        slotsWrap.className = "v113-rs-topslots";
+        const origSlots = [...sheet.querySelectorAll(".v87-rs-slots .v87-rs-slot")];
+        for(let i = 0; i < 2; i++){
+          const s = origSlots[i];
+          const box = document.createElement("div");
+          box.className = "v113-rs-slotbox";
+          if(s && s.classList.contains("on")){
+            box.innerHTML = s.innerHTML;
+          } else {
+            box.innerHTML = '<span>⚗️</span><span>پژوهش فعالی نیست</span><i class="v113-rs-bdg">1</i>';
+          }
+          slotsWrap.appendChild(box);
+        }
+        head.insertAdjacentElement("afterend", slotsWrap);
+
+        const catWrap = document.createElement("div");
+        catWrap.className = "v113-rs-cats";
+        const tabBtns = [...sheet.querySelectorAll(".v87-tabs button")];
+        const sampleUnit = { inf: "inf", ord: "art", arm: "mt", air: "fig", nav: "ca", sec: "nuke" };
+        tabBtns.forEach(tb => {
+          const act = tb.getAttribute("data-act") || "";
+          const key = act.split(":")[1] || "inf";
+          const svg = tb.querySelector("svg") ? tb.querySelector("svg").outerHTML : "";
+          const label = tb.textContent.trim();
+          let artSrc = "";
+          try {
+            if(typeof v87UnitPic === "function") artSrc = v87UnitPic(sampleUnit[key] || "inf", 1);
+          } catch(e){}
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "v113-rs-catcard";
+          card.innerHTML = '<span class="v113-cat-lbl">' + svg + '<span>' + label + '</span></span>'
+            + (artSrc ? '<img class="v113-cat-art" alt="" src="' + artSrc + '">' : '');
+          card.addEventListener("click", () => {
+            rsInCatView = false;
+            sheet.classList.remove("v113-catview");
+            tb.click();
+          });
+          catWrap.appendChild(card);
+        });
+        slotsWrap.insertAdjacentElement("afterend", catWrap);
+        if(rsInCatView) sheet.classList.add("v113-catview");
+      }
+    }
+  }
+
+  function boot(){
+    const m = document.getElementById("modal");
+    if(!m){ setTimeout(boot, 400); return; }
+    new MutationObserver(() => {
+      if(m.hidden) rsInCatView = true;
+      syncNavAndModals();
+    }).observe(m, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    window.addEventListener("resize", syncNavAndModals);
+    setInterval(function(){if(!document.hidden){var ap=document.getElementById("app");if(ap&&!ap.classList.contains("intro"))syncNavAndModals();}}, 1800);
+    syncNavAndModals();
+  }
+  boot();
+})();
+</script>
+
+
+
+
+
+
+
+
+
+<script>(function(){try{var s=document.currentScript.previousElementSibling;if(s){var m=s.textContent.match(/data:image\/webp;base64,[A-Za-z0-9+\/=]+/g);if(m&&m.length)document.documentElement.style.setProperty("--au-bg-img","url("+m[m.length-1]+")");}}catch(e){}})();</script><script id="v149-match-medals-bridge">
+(function(){
+  var LOBBY_FX={
+    medal_honor:     {atk:0.10},
+    medal_victory:   {def:0.10,guard:0.06},
+    medal_redstar:   {inf:0.12},
+    medal_armor:     {hard:0.12},
+    medal_air:       {air:0.12},
+    medal_naval:     {sea:0.12},
+    medal_winter:    {def:0.10,guard:0.05},
+    medal_blitz:     {spd:0.10},
+    medal_supreme:   {atk:0.08,def:0.08,spd:0.06,cap:2},
+    medal_elalamein: {atk:0.14,hard:0.08},
+    medal_sandstorm: {def:0.14,guard:0.08}
+  };
+  function loadLobbyMedals(){
+    if(window.__LOBBY_MEDALS)return window.__LOBBY_MEDALS;
+    try{
+      var raw=JSON.parse(localStorage.getItem("setad1939_lobby_medals_v149")||"null");
+      if(raw)return window.__LOBBY_MEDALS=raw;
+    }catch(e){}
+    return null;
+  }
+  function lobbyListFor(gid){
+    var d=loadLobbyMedals();
+    if(!d||!d.assigned||!gid)return [];
+    var rawId=String(gid).replace(/^hg_/,"");
+    return d.assigned[rawId]||d.assigned[gid]||[];
+  }
+  function lobbyMetaMap(){
+    var d=loadLobbyMedals(), mp={};
+    if(d&&Array.isArray(d.medals))d.medals.forEach(function(m){mp[m.id]=m;});
+    return mp;
+  }
+
+  function patchMatchMedals(){
+    if(typeof window.__genMedalBonus==="function"&&!window.__genMedalBonus.__v149){
+      var _origBonus=window.__genMedalBonus;
+      window.__genMedalBonus=function(gid){
+        var out=_origBonus(gid)||{atk:0,def:0,guard:0,spd:0,cap:0,hard:0,inf:0,art:0,air:0,sea:0};
+        var list=lobbyListFor(gid);
+        for(var i=0;i<list.length;i++){
+          var fx=LOBBY_FX[list[i]];
+          if(!fx)continue;
+          for(var k in fx)out[k]=(out[k]||0)+fx[k];
+        }
+        return out;
+      };
+      window.__genMedalBonus.__v149=1;
+    }
+    if(typeof window.__renderGenMedalBar==="function"&&!window.__renderGenMedalBar.__v149){
+      var _origBar=window.__renderGenMedalBar;
+      window.__renderGenMedalBar=function(gid,canEdit){
+        var baseHtml=_origBar(gid,canEdit)||"";
+        var list=lobbyListFor(gid);
+        if(!list.length)return baseHtml;
+        var mp=lobbyMetaMap();
+        var pills=list.map(function(mid){
+          var mo=mp[mid];
+          if(!mo)return "";
+          return '<span title="'+mo.name+' ('+mo.bonus+')" style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:6px;background:rgba(22,26,40,.9);border:1px solid #e6b84c;color:#ffe699;font-size:10.5px;font-weight:800">'
+            +(mo.img?'<img src="'+mo.img+'" style="width:18px;height:18px;object-fit:contain;image-rendering:pixelated" alt="">':'🏅')
+            +'<span>'+mo.bonus+'</span></span>';
+        }).join("");
+        return baseHtml+'<div style="display:flex;flex-wrap:wrap;gap:5px;margin:3px 0 5px">'+pills+'</div>';
+      };
+      window.__renderGenMedalBar.__v149=1;
+    }
+  }
+  window.__applyLobbyMedals=patchMatchMedals;
+  patchMatchMedals();
+  setTimeout(patchMatchMedals,600);
+})();
+</script>
+
+
+
+
+
+
+
+
+
+<script>
+(function(){
+  const m = document.getElementById("modal");
+  if(m){
+    m.addEventListener("pointerdown", function(){ window.__modalDownAt = performance.now(); }, true);
+    m.addEventListener("mousedown", function(){ window.__modalDownAt = performance.now(); }, true);
+  }
+})();
+</script>
+
+
+
+
+
+<script>window.__V297_GEN_SIL="/assets/img/ce597c2ec215f8.png";</script>
+
+
+
+
+
+
+<script id="v305-hud-align">
+(function(){
+  function alignHud(){
+    var menu = document.getElementById('menu');
+    var corner = document.getElementById('corner');
+    if(menu && corner){
+      var mr = menu.getBoundingClientRect();
+      if(mr.height > 100){
+        corner.style.setProperty('top', Math.round(mr.bottom + 8) + 'px', 'important');
+      }
+    }
+    var spd = document.getElementById('speedDock');
+    if(window.innerWidth <= 900 || window.innerHeight <= 500){
+      if(corner) corner.style.removeProperty('top');
+      if(spd) spd.style.removeProperty('top');
+      return;
+    }
+    var mt = document.getElementById('mtimer');
+    if(spd && mt && !mt.hidden){
+      var tr = mt.getBoundingClientRect();
+      if(tr.height > 10){
+        spd.style.setProperty('top', Math.round(tr.bottom + 6) + 'px', 'important');
+      }
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', alignHud);
+  else alignHud();
+  /* v347: resize listener handles alignHud without 2s polling */
+  window.addEventListener('resize', alignHud);
+})();
+</script>
+
+
+
+<script id="v310-cow-mobile-match-js">
+(function(){
+  function syncTopH(){
+    var top=document.getElementById('top');
+    if(!top)return;
+    var h=Math.round(top.getBoundingClientRect().height);
+    if(h>24){
+      document.documentElement.style.setProperty('--top-h',h+'px');
+      var app=document.getElementById('app');
+      if(app)app.style.setProperty('--top-h',h+'px');
+    }
+  }
+  window.addEventListener('resize',syncTopH);
+  window.addEventListener('orientationchange',function(){setTimeout(syncTopH,120);});
+  setTimeout(syncTopH,100);
+  setTimeout(syncTopH,500);
+  try{
+    var topEl=document.getElementById('top');
+    if(topEl&&typeof ResizeObserver==='function'){new ResizeObserver(syncTopH).observe(topEl);}
+  }catch(_){}
+})();
+</script><style id="v357-ww2-login-pixel-css">
+#auth{
+  background:#070a18!important;
+}
+#auth .au-bg{
+  background-color:#070a18!important;
+  background-image:none!important;
+  overflow:hidden!important;
+}
+#auth .au-bg .ww2-login-cv{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  display:block!important;
+  object-fit:cover!important;
+  image-rendering:pixelated!important;
+  image-rendering:crisp-edges!important;
+  pointer-events:none!important;
+  z-index:1!important;
+}
+#auth .au-bg .au-embers{z-index:2!important;pointer-events:none!important}
+#auth .au-tint{
+  background:
+    radial-gradient(ellipse 74% 72% at 50% 48%,rgba(10,14,34,.10) 0%,rgba(6,9,22,.56) 100%),
+    linear-gradient(180deg,rgba(9,13,30,.52) 0%,rgba(9,13,30,.04) 22%,rgba(9,13,30,.12) 78%,rgba(7,10,24,.74) 100%)!important;
+}
+#auth .au-top{
+  background:linear-gradient(180deg,rgba(22,29,68,.92),rgba(13,18,44,.90))!important;
+  border-bottom:2px solid #4153b5!important;
+  box-shadow:0 4px 20px rgba(4,6,20,.72)!important;
+}
+#auth .au-top::before{
+  color:#ffd447!important;
+  text-shadow:0 2px 0 #090c1c!important;
+}
+#auth #auSwitch{
+  background:linear-gradient(180deg,#2b3985,#1b2459)!important;
+  border:1.5px solid #5c72e6!important;
+  color:#f0f4ff!important;
+}
+#auth #auSwitch:hover{
+  border-color:#22e5ff!important;
+  box-shadow:0 0 12px rgba(34,229,255,.35)!important;
+}
+html body #auth .au-card, html body #auth #auCard{
+  background:linear-gradient(180deg,rgba(31,40,92,.93) 0%,rgba(20,26,62,.95) 58%,rgba(14,18,46,.97) 100%)!important;
+  border:2px solid #4b5fc7!important;
+  box-shadow:
+    0 0 0 2px #080b1a,
+    0 24px 64px rgba(3,5,18,.88),
+    inset 0 2px 0 rgba(140,185,255,.24)!important;
+  color:#eef3ff!important;
+}
+#auth .au-card-gleam{
+  background:linear-gradient(90deg,transparent,#22e5ff,#ffd447,transparent)!important;
+}
+#auth .au-cmd-ribbon{
+  background:rgba(11,15,38,.82)!important;
+  border:1px solid #4c5fc4!important;
+  color:#ffd447!important;
+}
+#auth input{
+  background:#0d122b!important;
+  border:1.5px solid #3c4da3!important;
+  color:#f2f6ff!important;
+}
+#auth input:focus{
+  border-color:#22e5ff!important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.65),0 0 0 2px rgba(34,229,255,.28)!important;
+}
+html body #auth .au-btn, #auth button.au-btn, #auth .au-cta, #auth .au-go, #auth .btn.go, #auth button.btn.go, #auth button[type="submit"]{
+  background:linear-gradient(180deg,#2ac7e8 0%,#1a8fb8 58%,#136d91 100%)!important;
+  border:1.5px solid #7cf0ff!important;
+  color:#ffffff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 16px rgba(10,18,46,.65)!important;
+}
+#auth .au-btn.sec, #auth .au-gbtn{
+  background:linear-gradient(180deg,#253070,#18204d)!important;
+  border:1.5px solid #4b5fc7!important;
+  color:#eef3ff!important;
+}
+#auth .ww2-scene-bar{
+  position:relative!important;
+  z-index:10!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  padding:6px 10px 8px!important;
+  direction:rtl!important;
+}
+#auth .ww2-sc-btn{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:5px!important;
+  padding:5px 10px!important;
+  border-radius:6px!important;
+  background:rgba(17,23,56,.86)!important;
+  border:1.5px solid #3c4da3!important;
+  color:#cdd9ff!important;
+  font-family:inherit!important;
+  font-size:11.5px!important;
+  font-weight:700!important;
+  cursor:pointer!important;
+  transition:transform .12s,border-color .15s,box-shadow .15s!important;
+}
+#auth .ww2-sc-btn:hover{
+  border-color:#22e5ff!important;
+  color:#ffffff!important;
+  transform:translateY(-1px)!important;
+}
+#auth .ww2-sc-btn.on{
+  background:linear-gradient(180deg,#2b3ea3,#1b2870)!important;
+  border-color:#ffd447!important;
+  color:#fff8d6!important;
+  box-shadow:0 0 12px rgba(255,212,71,.32)!important;
+}
+#auth .au-foot{
+  background:rgba(10,14,34,.84)!important;
+  border-top:1px solid rgba(75,95,199,.42)!important;
+  color:#b9c8f2!important;
+}
+</style>
+<link rel="stylesheet" href="/assets/game-mobile-v378.css?v=379"><script src="/assets/game-mobile-v378.js?v=379"></script>
+</body></html>

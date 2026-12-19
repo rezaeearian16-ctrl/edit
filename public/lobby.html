@@ -1,0 +1,1323 @@
+<!doctype html><html lang="fa" data-season="autumn"><head><script id="v314-early-low-dev">(function(){try{var l=!!((navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||window.innerWidth<=900);window.__v312LowDev=l;if(l)document.documentElement.classList.add('v312-low-dev');}catch(_){}})();</script><script id="v308-media-dedup">(function(){var M={"m0":"/assets/img/c6517a2643bf92.webp","m1":"/assets/img/459cdc61701635.webp","m2":"/assets/img/97893023e2daed.webp","m3":"/assets/img/19dc0a5ab85a99.webp","m4":"/assets/img/c8fd12ab2ba86a.webp","m5":"/assets/img/b6ef6335b3cf50.webp","m6":"/assets/img/fc2ab67ea3ba92.webp"};window.__V308_M=M;var css=':root{'+Object.keys(M).map(function(k){return '--v308-'+k+':url("'+M[k]+'")'}).join(';')+'}';var st=document.createElement('style');st.id='v308-shared-bg-vars';st.textContent=css;document.head.appendChild(st);})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script id="v309-hub-gfx-js">
+(function(){
+  var TIERS={potato:{uiFx:false,blur:false},low:{uiFx:false,blur:false},med:{uiFx:true,blur:true},high:{uiFx:true,blur:true},ultra:{uiFx:true,blur:true}};
+  function detectTier(){
+    var ram=Number(navigator.deviceMemory)||0, cores=Number(navigator.hardwareConcurrency)||0;
+    var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||"")||window.innerWidth<=900;
+    var gpu="";
+    try{
+      var cv=document.createElement("canvas"), gl=cv.getContext("webgl")||cv.getContext("experimental-webgl");
+      if(gl){var ext=gl.getExtension("WEBGL_debug_renderer_info");gpu=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)||""):String(gl.getParameter(gl.RENDERER)||"");}
+    }catch(_){}
+    if(/Mali-T[0-8]|Mali-4dd|Mali-G31|Mali-G51|Adreno.*(3dd|4dd|504|505|506|508|509|510|610)|PowerVRs*(GE8|SGX)/i.test(gpu)||(ram>0&&ram<=3)||(mobile&&cores>0&&cores<=4))return "potato";
+    if((ram>0&&ram<=4))return "low";
+    return mobile?"med":"high";
+  }
+  function applyHubGfx(cfg){
+    var tier=(cfg&&TIERS[cfg.tier])?cfg.tier:detectTier();
+    var base=TIERS[tier]||TIERS.med;
+    var uiFx=(cfg&&typeof cfg.uiFx==="boolean")?cfg.uiFx:base.uiFx;
+    var blur=(cfg&&typeof cfg.blur==="boolean")?cfg.blur:(uiFx&&base.blur);
+    document.documentElement.dataset.gfx=tier;
+    document.documentElement.classList.toggle("gfx-no-blur",!blur);
+    document.documentElement.classList.toggle("gfx-no-uifx",!uiFx);
+    window.__v309LowPower=(tier==="potato"||tier==="low"||!uiFx);
+  }
+  function readFromStorage(){
+    try{
+      var raw=localStorage.getItem("setad-jang-settings");
+      if(!raw){applyHubGfx({tier:detectTier()});return;}
+      var s=JSON.parse(raw);
+      var t=(s.q&&s.q!=="auto"&&TIERS[s.q])?s.q:detectTier();
+      var base=TIERS[t]||TIERS.med;
+      var uiFx=(s.uiFx===true)?true:(s.uiFx===false)?false:base.uiFx;
+      applyHubGfx({tier:t,uiFx:uiFx,blur:uiFx&&base.blur});
+    }catch(_){applyHubGfx({tier:detectTier()});}
+  }
+  readFromStorage();
+  window.addEventListener("message",function(ev){
+    var d=ev&&ev.data;
+    if(d&&d.setadGfx===1)applyHubGfx(d);
+  });
+  window.addEventListener("storage",function(ev){
+    if(ev&&ev.key==="setad-jang-settings")readFromStorage();
+  });
+})();
+</script></head><body>
+<title>ستاد فرماندهی</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="/assets/fonts.css?v=377"><link rel="stylesheet" href="/assets/lobby.css?v=377">
+
+
+<div class="desk" id="desk"></div>
+<div class="lantern"></div>
+<canvas id="dust"></canvas>
+
+<div class="app" dir="rtl">
+  <header class="top">
+    <div class="who plate">
+      <div class="avwrap"><div class="avatar" id="avatar"></div></div>
+      <div>
+        <div class="who-row"><div class="who-name" id="pname">فرمانده</div><button class="cupchip" id="cupchip" aria-label="کاپ و لیگ"></button></div>
+        
+      </div>
+    </div>
+    <div class="toplogo" aria-hidden="true"><img src="/assets/img/logo_tak_setad_v374.webp?v=377" alt="ستاد جنگ ۱۹۳۹"></div>
+    <div class="tleft"><div class="plate lvlplate" id="lvlPlate"><img class="lvl-rc-ico" src="/assets/img/icons/rc_icon_level_anim.webp?v=377" alt=""><div class="lvl-badge" id="plvl"></div><div class="xp"><div class="bar"><i id="pxpbar"></i></div><small id="pxp"></small></div></div><div class="res" id="res"></div>
+    <div class="icons">
+      <button class="ibtn plate" aria-label="تازه‌های ستاد" title="تازه‌های ستاد" id="newsBtn"><img class="v358-top-ico" src="/assets/img/ui/icon_messages_v358.webp?v=377" alt="پیام‌ها"><span class="dot">۳</span></button>
+      <button class="ibtn plate" aria-label="بازی آنلاین با دوستان" title="بازی آنلاین با دوستان" id="friendsBtn"><img class="px-top-ico" src="/assets/img/px_lobby/px_ico_friends.webp?v=377" alt="دوستان"></button>
+      <button class="ibtn plate" id="soundbtn" aria-label="صدا"><svg viewBox="0 0 24 24" id="soundico" style="display:none"></svg><img class="px-top-ico" id="pxSoundImg" src="/assets/img/ui_icons/ic_sound_on_anim.webp?v=377" alt="صدا"></button>
+      <button class="ibtn plate" aria-label="تنظیمات" title="تنظیمات" id="setBtn"><img class="v358-top-ico" src="/assets/img/ui/icon_settings_v358.webp?v=377" alt="تنظیمات"></button><button class="ibtn plate" aria-label="جوایز هفتگی" title="جوایز هفتگی" id="dayBtn"><img class="v358-top-ico" src="/assets/img/ui/icon_daily_v358.webp?v=377" alt="جوایز روزانه"><span class="dot" id="dayDot" style="display:none">!</span></button>
+    </div></div>
+  </header>
+
+  <main class="lobby">
+    <aside class="col left">
+      <nav class="menu" id="menu"></nav>
+      
+      
+    </aside>
+
+    <section class="col center">
+      <div class="show plate">
+        <div class="show-season-bar" id="showSeasonBar" dir="rtl"></div>
+        <button class="arrow r" id="nextS" aria-label="بعدی"><img class="px-arr-ico" src="/assets/img/px_lobby/px_ico_arrow_r.webp?v=377" alt="بعدی"></button>
+        <button class="arrow l" id="prevS" aria-label="قبلی"><img class="px-arr-ico" src="/assets/img/px_lobby/px_ico_arrow_l.webp?v=377" alt="قبلی"></button>
+        <div class="slide on slide-storm" data-s="0">
+          <div class="storm-stage-fx" aria-hidden="true"><div class="st-clouds"></div><div class="st-rain"></div><div class="st-flash"></div></div>
+          <div class="show-head"><h2>بتل پس ماهانه · عملیات نرماندی (D-Day)</h2><p>ژنرال انحصاری دوایت آیزنهاور نرماندی (اورال ۸۰) · جایزهٔ سطح ۳۰ ردیف طلایی</p></div>
+          <div id="mmCard"></div>
+          <div class="cdown">پایان فصل: <b id="eventLeft"></b></div><small style="color:var(--muted);font-size:12px">برای دیدن جزئیات روی کارت بزن</small>
+        </div>
+        <div class="slide slide-autumn" data-s="1">
+          <div class="autumn-leaves" id="autumnLeaves" aria-hidden="true"></div>
+          <div class="show-head"><h2>رویداد پاییزی · خزان جبهه</h2><p>۴ کارت ویژهٔ پاییزی با قاب خزانی و افکت برگ‌ریزان</p></div>
+          <div class="ev-cards" id="evFall"></div>
+          <div class="ev-foot-row"><div class="cdown ev-cd" data-ev-cd="autumn"></div><button type="button" class="ev-chest-cta" data-open-evchest="autumn">🎁 صندوق رویداد</button></div>
+        </div>
+        <div class="slide slide-winter" data-s="2">
+          <div class="winter-snow" id="winterSnow" aria-hidden="true"></div>
+          <div class="show-head"><h2>رویداد زمستانی · جبههٔ یخبندان</h2><p>۴ فرماندهٔ یخبندان با قاب بلورین، شفق قطبی و بوران برف</p></div>
+          <div class="ev-cards" id="evWinter"></div>
+          <div class="ev-foot-row"><div class="cdown ev-cd" data-ev-cd="winter"></div><button type="button" class="ev-chest-cta" data-open-evchest="winter">🎁 صندوق رویداد</button></div>
+        </div>
+        <div class="slide slide-yalda" data-s="3">
+          <div class="yalda-stage-fx" id="yaldaStageFx" aria-hidden="true"></div>
+          <div class="show-head"><h2>رویداد شب یلدا · بلندترین شب نبرد</h2><p>۴ فرماندهٔ شب چله با قاب انار و زمرد، آسمان پرستاره و درخشش فانوس</p></div>
+          <div class="ev-cards" id="evYalda"></div>
+          <div class="ev-foot-row"><div class="cdown ev-cd" data-ev-cd="yalda"></div><button type="button" class="ev-chest-cta" data-open-evchest="yalda">🎁 صندوق رویداد</button></div>
+        </div>
+        <div class="slide slide-christmas" data-s="4">
+          <div class="christmas-stage-fx" id="christmasStageFx" aria-hidden="true"></div>
+          <div class="show-head"><h2>رویداد کریسمس · شب نور و برف</h2><p>۴ فرماندهٔ شب نور با قاب کاج و ستارهٔ طلایی، چراغانی و برف</p></div>
+          <div class="ev-cards" id="evChristmas"></div>
+          <div class="ev-foot-row"><div class="cdown ev-cd" data-ev-cd="christmas"></div><button type="button" class="ev-chest-cta" data-open-evchest="christmas">🎁 صندوق رویداد</button></div>
+        </div>
+        <div class="slide slide-doomsday" data-s="5">
+          <div class="doomsday-stage-fx" id="doomsdayStageFx" aria-hidden="true"></div>
+          <div class="show-head"><h2>رویداد ویژه · Avengers: Doomsday</h2><p>۴ فرماندهٔ افسانه‌ای روز قیامت با قاب فولادی-زمردین دووم و شکاف چندجهانی</p></div>
+          <div class="ev-cards" id="evDoomsday"></div>
+          <div class="ev-foot-row"><div class="cdown ev-cd" data-ev-cd="doomsday"></div><button type="button" class="ev-chest-cta" data-open-evchest="doomsday">🎁 صندوق رویداد</button></div>
+        </div>
+        <div class="pips" id="pips"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="plate slots-wrap">
+        <div class="ptitle slots-ptitle-v347">
+          <span class="slots-pt-label">صندوق‌های نبرد</span>
+          <span class="slots-pt-btns"><button class="linkbtn vault-btn" id="storeBtn">انبار صندوق</button><button class="linkbtn" id="ratesBtn">احتمال صندوق‌ها</button></span>
+        </div>
+        <div class="slots" id="slots"></div>
+      </div>
+    </section>
+
+    <aside class="col right">
+<button class="plate pad bp-open" id="bpPanel" aria-label="باز کردن بتل پس"></button>
+      <section class="plate evp-plate" id="evPromoPlate" aria-label="رویدادها و پیشنهادات ویژه"><div class="evp-viewport" id="evpViewport"><div class="evp-track" id="evpTrack"></div><button type="button" class="evp-nav evp-prev" id="evpPrev" aria-label="قبلی">›</button><button type="button" class="evp-nav evp-next" id="evpNext" aria-label="بعدی">‹</button><div class="evp-dots" id="evpDots"></div><div class="evp-prog"><i id="evpProgBar"></i></div></div></section>
+      <div class="rc-cr-tabs" id="rcCrTabs" role="tablist" aria-label="تب‌های ستون راست">
+        <button type="button" class="rc-cr-tab on" data-rct="mis" role="tab" aria-selected="true"><span class="rct-ic">📋</span><span>مأموریت‌ها</span><i class="rct-dot" id="rcMisDot" aria-hidden="true"></i></button>
+        <button type="button" class="rc-cr-tab" data-rct="top" role="tab" aria-selected="false"><img class="lg-rc-ico" src="/assets/img/icons/rc_icon_league_anim.webp?v=377" alt=""><span>برترین‌ها</span></button>
+      </div>
+      <section class="plate pad rc-mis-plate" id="rcMisPlate">
+        <div class="ptitle">مأموریت‌های روزانه <small id="missLeft"></small></div>
+        <div id="gameMis"></div>
+      </section>
+      <section class="plate pad" id="dayPlate" style="display:none">
+        <div class="ptitle">جایزه‌ی ورود ۷ روزه</div>
+        <div class="days" id="days"></div>
+        <div class="claim"><span style="font-size:13px">جایزه‌ی امروز: <b style="color:var(--gold-hi)" id="dayRw">۱۰ شمش</b></span><button class="gbtn" id="claimDaily">دریافت</button></div>
+      </section>
+      <section class="plate pad wkt-plate" id="wkTopPlate" aria-label="برترین‌های هفته"><div class="wkt-head"><div class="wkt-title"><span class="wkt-cup" aria-hidden="true">🏆</span><b>برترین‌های هفته</b></div><button type="button" class="wkt-all" id="wktAllBtn">مشاهده همه ◂</button></div><div class="wkt-list" id="wktList"></div><div class="wkt-me" id="wktMe"></div>
+  <div class="wkt-social-bar" id="wkSocialBar" aria-label="رتبه‌بندی و شبکه‌های اجتماعی">
+    <button type="button" class="wks-btn wks-rk" id="brRankBtn" title="مشاهدهٔ جدول رتبه‌بندی کامل"><img class="lg-rc-ico" src="/assets/img/icons/rc_icon_league_anim.webp?v=377" alt=""><span>رتبه‌بندی</span></button>
+    <button type="button" class="wks-btn wks-tg" data-soc="tg" title="کانال تلگرام ستاد جنگ" aria-label="تلگرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.7a1.1 1.1 0 0 0-1.15-.16L2.7 10.6a1.05 1.05 0 0 0 .06 1.98l4.46 1.48 1.72 5.33a1 1 0 0 0 1.66.4l2.52-2.42 4.62 3.38a1.1 1.1 0 0 0 1.72-.66l2.54-15.2a1.1 1.1 0 0 0-.4-1.19ZM9.5 14.3l8.6-6.9-6.9 8.1-.35 2.74-1.35-3.94Z"/></svg><span>تلگرام</span></button>
+    <button type="button" class="wks-btn wks-yt" data-soc="yt" title="کانال یوتیوب ستاد جنگ" aria-label="یوتیوب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.9 12l-6.3 3.6Z"/></svg><span>یوتیوب</span></button>
+  </div>
+</section>
+      
+      <a class="plate tak-ad-banner" id="takAdBanner" href="https://taksquad.com/" target="_blank" rel="noopener noreferrer" aria-label="تبلیغ استودیو طراحی وب TAK Squad — تک‌اسکواد">
+        <canvas class="tak-ad-cv" id="takAdCanvas" aria-hidden="true"></canvas>
+        <div class="tak-ad-scan" aria-hidden="true"></div>
+        <div class="tak-ad-hud">
+          <span class="tak-hud-live"><i></i><b>TAK.OS</b><em>آگهی</em></span>
+          <span class="tak-hud-url">taksquad.com ↗</span>
+        </div>
+        <div class="tak-ad-stage" id="takAdStage">
+          <div class="tak-sc on" data-ts="0">
+            <div class="tak-brand-row"><span class="tak-logo-badge">TAK®</span><span class="tak-squad-txt">SQUAD</span></div>
+            <div class="tak-hl">طراحی وب‌سایت فراتر از واقعیت</div>
+            <div class="tak-sub">استودیو وب سه‌بعدی · WebGL · فول‌استک</div>
+          </div>
+          <div class="tak-sc" data-ts="1">
+            <div class="tak-hl">کدنویسی ۱۰۰٪ اختصاصی، بدون قالب</div>
+            <div class="tak-chips"><span>وب سه‌بعدی</span><span>فروشگاه</span><span>سئو گوگل</span><span>هوش مصنوعی</span></div>
+          </div>
+          <div class="tak-sc" data-ts="2">
+            <div class="tak-hl">تحویل سریع زیر ۱ هفته ⚡</div>
+            <div class="tak-guar">تا رضایت کامل شما، بدون پرداخت هزینه!</div>
+          </div>
+          <div class="tak-sc" data-ts="3">
+            <div class="tak-hl">مشاوره تخصصی رایگان ۲۴ ساعته</div>
+            <div class="tak-cta"><span>شروع پروژه در taksquad.com</span><b>◂</b></div>
+          </div>
+        </div>
+        <div class="tak-ad-segs" id="takAdSegs" aria-hidden="true">
+          <span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span>
+        </div>
+      </a>
+    </aside>
+  </main>
+</div>
+
+<div id="toasts"></div>
+
+<script>window.__IDEO={"fas":"/assets/img/ui_v360/ideo_fas_v360.webp?v=377","com":"/assets/img/ui_v360/ideo_com_v360.webp?v=377","dem":"/assets/img/ui_v360/ideo_dem_v360.webp?v=377"};window.__LEADERS={};</script><script>window.__SI={"lock":"/assets/img/2ed630bb622ecd.webp","we":"/assets/img/ba5b9296214548.webp","wheel":"/assets/img/icons/rc_icon_wheel_anim.webp?v=377","sbc":"/assets/img/icons/rc_icon_sbc_anim.webp?v=377","cal":"/assets/img/icons/rc_icon_cal_anim.webp?v=377","season":"/assets/img/icons/rc_icon_season2_anim.webp?v=377","battle":"/assets/img/icons/rc_icon_battle_anim.webp?v=377","generals":"/assets/img/icons/rc_icon_generals_anim.webp?v=377","events":"/assets/img/icons/rc_icon_events_anim.webp?v=377","shop":"/assets/img/icons/rc_icon_shop_anim.webp?v=377","league":"/assets/img/icons/rc_icon_league_anim.webp?v=377","level":"/assets/img/icons/rc_icon_level_anim.webp?v=377","clan":"/assets/img/08aa8253988b2c.webp","medal":"/assets/img/icons/rc_icon_level_anim.webp?v=377","gift":"/assets/img/5d4216661d1603.webp","ptr":"/assets/img/b412c947b71cd3.webp"};</script><script src="/assets/lobby-mod-1.js?v=377"></script>
+
+<script>(function(){try{delete SCAT.skin;for(var i=SHOP.length-1;i>=0;i--){if(SHOP[i].cat==='skin')SHOP.splice(i,1)}if(S.cos&&S.cos.eq){S.cos.eq.skin='s_default'}save()}catch(e){}})();</script><script>(function(){api.matchResult=function(rank,quit){const old=S.player.cups,oldL=leagueOf(old);let delta;if(quit||rank==null){rank=null;delta=-30}else{delta=rank===1?30:rank<=3?15:rank<=7?0:-15}S.player.cups=Math.max(0,old+delta);const newL=leagueOf(S.player.cups);let pack=null,full=false;const gems=0,bars=0;if(rank===1){const idx=slotFree();if(idx<0)full=true;else{pack=pickW(api.packWeights());slotSet(idx,{type:pack,start:null})}}if(newL>S.player.bestLeague)S.player.bestLeague=newL;save();return{rank,delta,old,gems,bars,cups:S.player.cups,pack,full,leagueUp:newL>oldL?newL:null,leagueDown:newL<oldL}};function chk(){var r=null;try{r=JSON.parse(localStorage.getItem('setadMatchResult')||'null')}catch(e){}if(!r)return;try{localStorage.removeItem('setadMatchResult')}catch(e){}if(!r.at||Date.now()-r.at>3*864e5)return;setTimeout(function(){try{var res=api.matchResult(r.quit?null:r.rank,r.quit);Object.assign(res,{nation:r.nation||'',nationName:r.nationName||'',nationFlag:r.nationFlag||'',win:r.win,why:r.why||'',day:r.day||0,vp:r.vp||0,provs:r.provs||r.prov||0,cities:r.cities||0,units:r.units||0,kills:r.kills||0,lost:r.lost||0,standings:Array.isArray(r.standings)?r.standings:null,quit:!!r.quit});try{window.pfRecord&&window.pfRecord(r,res)}catch(x){}afterMatch(res)}catch(e){}},700)}if(window.name!=='pfonly')chk();window.__chkResult=chk})();</script><script>(function(){function M(x){try{parent.postMessage({hub:1,act:'music',arg:x},'*')}catch(e){}}var K=function(){try{if(parent.BGM){var s=parent.BGM.state();if(s.paused||!s.started||s.ctx!=='running')parent.BGM.kick()}}catch(e){M('start')}};['pointerdown','touchstart','touchend','mousedown','click','keydown'].forEach(function(e){document.addEventListener(e,K,true)});var w=function(ms){return new Promise(function(r){setTimeout(r,ms)})};if(typeof openingFlow==='function'){var _of=openingFlow;openingFlow=async function(){M('duck');await w(380);try{return await _of.apply(this,arguments)}finally{M('unduck')}}}if(typeof victoryBanner==='function'){var _vb=victoryBanner;victoryBanner=async function(){M('duck');await w(300);try{return await _vb.apply(this,arguments)}finally{M('unduck')}}}})();</script><script src="/assets/lobby-mod-2.js?v=377"></script><div id="verTag" aria-hidden="true">v377</div>
+<script>document.addEventListener('visibilitychange',function(){if(!document.hidden){try{renderDays()}catch(e){}}});setInterval(function(){try{var c=!!(S.login&&S.login.last===new Date().toDateString());if(c!==S.dailyClaimed)renderDays()}catch(e){}},60000);</script>
+<script id="pf78js" src="/assets/lobby-mod-3.js?v=377"></script><script>
+(function(){if(window.__lsHook)return;window.__lsHook=1;
+var P=function(n){try{if(window.__lobbySfx){window.__lobbySfx(n);return}parent.postMessage({hub:1,act:"sfx",arg:n},"*")}catch(e){}};
+var SEL='button,a,[role="button"],[role="tab"],[data-act],[onclick],.btn,.tab,.chip,.card,.slot,.pack,.gcard,.sitem,.day,.rw,.tk-it,.bigplay,input[type="checkbox"],input[type="range"],select,summary,label';
+function txt(el){var s="";for(var e=el,k=0;e&&k<4;e=e.parentElement,k++){s+=" "+(e.className&&e.className.baseVal===undefined?e.className:"")+" "+(e.id||"")+" "+(e.getAttribute&&((e.getAttribute("data-act")||"")+" "+(e.getAttribute("aria-label")||"")))}return s.toLowerCase()}
+function kind(el){var t=txt(el),label=(el.textContent||"").trim();
+if(el.disabled||el.getAttribute("aria-disabled")==="true"||/\bdisabled\b|\blocked\b/.test(t))return"deny";
+if(el.tagName==="INPUT"&&el.type==="range")return"slide";
+if(el.tagName==="INPUT"||/toggle|switch/.test(t))return"toggle";
+if(/\bx\b|close|back|cancel|dismiss/.test(t)||label==="×"||label==="✕")return"close";
+if(/\bmbtn\b|\btabs?\b|\bnav\b/.test(t)||el.getAttribute("role")==="tab")return"tab";
+if(/play|battle|fight|match|start|bigplay|find|lbok|lbnew/.test(t)||/نبرد|شروع|بازی کن|جنگ/.test(label))return"battle";
+if(/pack|slot|chest|open-pack/.test(t))return"pack";
+if(/buy|shop|cost|price|purchase|sitem/.test(t)||/خرید/.test(label))return"coin";
+if(/claim|reward|collect|\brw\b|\bday\b|bp-/.test(t)||/دریافت|جایزه/.test(label))return"reward";
+if(/tab|nav|menu|mbar/.test(t)||el.getAttribute("role")==="tab")return"tab";
+return"click"}
+var hov=null;
+document.addEventListener("pointerover",function(e){var el=e.target.closest&&e.target.closest(SEL);if(!el||el===hov)return;hov=el;if(e.pointerType==="mouse")P("hover")},true);
+document.addEventListener("pointerdown",function(e){var el=e.target.closest&&e.target.closest(SEL);if(el)P(kind(el))},true);
+var OPEN=/(^|\s)(ovl|modal|sheet|popup|dialog|overlay|drawer)(\s|$)/,TOAST=/(^|\s)(toast|notice|snack)/,RW=/(reward|levelup|lvlup|unlock|win)/;
+var lastOpen=0;
+new MutationObserver(function(ms){var now=Date.now();for(var i=0;i<ms.length;i++){var m=ms[i];
+if(m.type==="attributes"){var el=m.target;if(m.attributeName==="hidden"&&!el.hidden&&OPEN.test(el.className||"")&&now-lastOpen>150){lastOpen=now;P("open")}continue}
+for(var j=0;j<m.addedNodes.length;j++){var n=m.addedNodes[j];if(n.nodeType!==1)continue;var c=(typeof n.className==="string"?n.className:"");
+if(RW.test(c)){P("level");return}if(OPEN.test(c)&&now-lastOpen>150){lastOpen=now;P("open");return}if(TOAST.test(c)){P("notify");return}}}})
+.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+})();
+</script>
+<script id="ops-js" src="/assets/lobby-mod-4.js?v=377"></script>
+
+<script id="shop3-js" src="/assets/lobby-mod-5.js?v=377"></script>
+
+
+<script id="wheel-js" src="/assets/lobby-mod-6.js?v=377"></script>
+
+
+<script id="extra-js" src="/assets/lobby-mod-7.js?v=377"></script>
+<script id="v131-as">window.__AS={};</script>
+<script id="v130-js" src="/assets/lobby-mod-8.js?v=377"></script>
+
+
+
+<script id="v132-js" src="/assets/lobby-mod-9.js?v=377"></script>
+<script src="/assets/lobby-mod-10.js?v=377"></script>
+<script id="bp2-js">(function(){
+var B=window.__BP2;if(!B)return;
+AV.a_tank2={n:'فرماندهٔ تانک'};AV.a_pilot2={n:'خلبان طوفان'};AV.a_navy2={n:'ناخدای پیر'};
+/* v327: keep modern pixel-art WebP avatars from window.__AV_SVGS */
+SKINS.s_ice={n:'ناو یخی',img:B.sk_ship,p:['#dfe9f0','#9fb4c4','#f4f8fb']};
+STK.e_storm={n:'پرچم طوفان',name:'پرچم طوفان',svg:"<image href='"+B.flag+"' x='0' y='0' width='48' height='48'/>"};
+SHOP.push({id:'a_tank2',cat:'avatar',bp:2},{id:'a_pilot2',cat:'avatar',bp:2},{id:'a_navy2',cat:'avatar',bp:2},{id:'f_storm',cat:'frame',n:'طوفان آهنین',bp:2},{id:'n_storm',cat:'nameframe',n:'طوفان آهنین',bp:2},{id:'s_ice',cat:'skin',bp:2},{id:'e_storm',cat:'emoji',bp:2});
+})();</script>
+
+
+
+
+<script id="hg-send">(function(){if(window.name==='pfonly')return;var sig='';
+function send(){try{
+ if(!window.__v6Sent&&window.__V6_ASSETS){gameAct('v6Assets',{assets:window.__V6_ASSETS,skn:window.__V6_SKN||{},skDesc:window.__SK_DESC||{},themeMeta:window.__THEME_META||{}});window.__v6Sent=true;}
+ var own=GENERALS.filter(function(g){return S.coll[g.id]||g.theme||(g.baseId&&S.coll[g.baseId])});var k=own.map(function(g){return g.id+':0'}).join(',')+(window.genX?'x':'');if(k===sig)return;sig=k;
+ gameAct('gensData',own.map(function(g){return {id:g.id,name:g.name,nick:g.nick||'',country:g.country,spec:g.spec,rarity:g.rarity,baseOvr:g.ovr,ovr:g.ovr,st:g.st,lv:0,logo:g.logo||'',theme:g.theme||'',baseId:g.baseId||'',sk:g.sk||[],p:g.p||'',bg:g.bg||'',img:g.img||'',card:g.cardImg||'',x:(window.genX?(function(x){return {st:x.st,ter:x.ter,weak:x.weak,sig:x.sig,cap:x.cap}})(genX(g)):null)}}))}catch(e){}}
+send();setInterval(function(){if(!document.hidden)send();},15000);})();</script>
+<script id="gx2-js" src="/assets/lobby-mod-11.js?v=377"></script>
+<script id="pay-js">(function(){if(window.name==='pfonly')return;
+var API=function(){try{return parent.SETAD_API||''}catch(e){return ''}};var TOK=function(){try{return localStorage.getItem('setad-auth-token')||''}catch(e){return ''}};
+function req(m,p,b){return fetch(API()+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOK()},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'خطا');return d})})}
+window.__payGo=function(key,m){if(!API())return false;if(!key){toast('این خرید هنوز آنلاین نیست.',true);return true}if(!TOK()){toast('برای خرید اول وارد حسابت شو (تنظیمات ← ورود / ثبت‌نام).',true);return true}
+ var b=m.el.querySelector('#payOk');if(b){b.disabled=true;b.textContent='در حال اتصال به درگاه…'}
+ try{parent.track&&parent.track('pay_click',{key:key})}catch(e){}
+ req('POST','/api/pay/start',{key:key}).then(function(d){try{parent.SetadAuth&&parent.SetadAuth.push(true)}catch(e){}setTimeout(function(){top.location.href=d.url},300)},function(e){if(b){b.disabled=false;b.textContent='تأیید پرداخت'}toast(e.message,true)});return true};
+var busy=false;function pull(){if(busy||!API()||!TOK())return;busy=true;req('GET','/api/grants').then(function(d){var L=d.grants||[];if(!L.length){busy=false;return}var note=[],extra=0;
+ L.forEach(function(g){var gb=(g.bars||0)+(g.gems||0)+Math.round((g.coins||0)/100);S.player.bars=(Number(S.player.bars)||0)+gb;(g.packs||[]).forEach(function(t){var i=slotFree();if(i>=0)slotSet(i,{type:t,start:null});else{S.player.bars=(Number(S.player.bars)||0)+40;extra+=40}});
+  if(/^gem\d$/.test(g.key)){S.shop=S.shop||{first:{},bought:{}};S.shop.first=S.shop.first||{};S.shop.first['g'+g.key.slice(3)]=1}
+  if(/^b\d$/.test(g.key)&&g.once){S.shop=S.shop||{first:{},bought:{}};S.shop.bought=S.shop.bought||{};S.shop.bought[g.key]=1}
+  var _gb=(g.bars||0)+(g.gems||0)+Math.round((g.coins||0)/100);note.push((g.n||'هدیه')+': '+[_gb?fa(_gb)+' شمش':'',(g.packs||[]).length?fa(g.packs.length)+' پک':''].filter(Boolean).join(' + '))});
+ save();try{renderTop();renderSlots()}catch(e){}
+ return req('POST','/api/grants/claim',{ids:L.map(function(g){return g.id})}).then(function(){busy=false;try{sfx('league')}catch(e){}
+  overlay('<div class="modal" style="width:min(400px,100%);text-align:center">'+X+'<div style="display:grid;place-items:center"><img alt="" style="width:96px;height:96px" src="'+window.__SI.gift+'"></div><h3>به حسابت اضافه شد</h3><p>'+note.map(esc).join('<br>')+'</p>'+(extra?'<p style="font-size:12px;opacity:.8">اسلات‌ها پر بود؛ به‌جای بعضی پک‌ها '+fa(extra)+' شمش گرفتی.</p>':'')+'<button class="gbtn" data-close>عالی</button></div>');
+  try{parent.SetadAuth&&parent.SetadAuth.push(true)}catch(e){}})}).catch(function(){busy=false})}
+setTimeout(pull,2500);setInterval(pull,45000);addEventListener('focus',function(){setTimeout(pull,800)});document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(pull,800)});window.__pullGrants=pull;
+ 
+var T=function(n,d){try{parent.track&&parent.track(n,d)}catch(e){}};var _os=window.openShop;if(_os)window.openShop=function(){T('shop_open');return _os.apply(this,arguments)};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-open],.slot .go,[data-slot]');if(b)T('pack_tap')},true);
+})();</script>
+<script id="fix58-js">(function(){
+ 
+function fixBack(root){(root||document).querySelectorAll('.gd-r>b:not([data-f])').forEach(function(b){b.setAttribute('data-f','1');var img=b.querySelector('.gd-si');var nm=document.createElement('span');nm.className='gd-nm';while(b.firstChild){var c=b.firstChild;if(c===img){b.removeChild(c);continue}nm.appendChild(c)}if(img)b.appendChild(img);b.appendChild(nm)})}
+ 
+function fixTrack(t){if(t.__f)return;t.__f=1;
+ t.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;var max=t.scrollWidth-t.clientWidth;if(max<=0)return;e.preventDefault();t.style.scrollBehavior='auto';t.scrollLeft-=e.deltaY;t.style.scrollBehavior=''},{passive:false});
+ var down=false,x0=0,s0=0,moved=0;t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=0;x0=e.clientX;s0=t.scrollLeft});
+ addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-x0;moved=Math.max(moved,Math.abs(dx));if(moved>5)t.classList.add('drag');t.scrollLeft=s0-dx});
+ addEventListener('pointerup',function(){if(!down)return;down=false;setTimeout(function(){t.classList.remove('drag')},0)});
+ t.addEventListener('click',function(e){if(moved>5){e.stopPropagation();e.preventDefault();moved=0}},true);
+ var nav=document.createElement('div');nav.className='bp-nav';nav.innerHTML='<button type="button" data-n="prev">› سطح‌های قبل</button><span class="mid"></span><button type="button" data-n="next">سطح‌های بعد ‹</button>';
+ var PP=t.parentNode;PP.parentNode.insertBefore(nav,PP.nextSibling);
+ var mid=nav.querySelector('.mid'),bp=nav.querySelector('[data-n=prev]'),bn=nav.querySelector('[data-n=next]');
+ function upd(){var max=t.scrollWidth-t.clientWidth,pos=Math.abs(t.scrollLeft);bp.disabled=pos<4;bn.disabled=pos>max-4;var _bm=(typeof BP_MAX==='number'?BP_MAX:100),per=t.scrollWidth/_bm,a=Math.floor(pos/per)+1,b=Math.min(_bm,Math.floor((pos+t.clientWidth)/per));mid.textContent='سطح '+fa(a)+' تا '+fa(Math.max(a,b))+' از '+fa(_bm)+(innerWidth>760?' · با موس بکش یا اسکرول کن':'')}
+ nav.addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(!b)return;var d=t.clientWidth*.8*(b.dataset.n==='next'?1:-1);t.scrollBy({left:-d,behavior:'smooth'})});
+ t.addEventListener('scroll',upd,{passive:true});setTimeout(upd,60);addEventListener('resize',upd)}
+function scan(){fixBack();var t=document.getElementById('bpTrack');if(t)fixTrack(t)}
+var _scT=0;new MutationObserver(function(){if(_scT)return;_scT=setTimeout(function(){_scT=0;if(document.querySelector('.ovl'))scan();},300);}).observe(document.body,{childList:true,subtree:false});scan();
+})();</script><script id="cs-js" src="/assets/lobby-mod-12.js?v=377"></script><script>(function(){function mk(c,t,d){var b=document.createElement('button');b.className='ota '+c;b.type='button';b.textContent=t;b.addEventListener('click',function(e){e.stopPropagation();var tr=b.parentNode.querySelector('.optrack');if(tr)tr.scrollBy({left:d*tr.clientWidth*0.7,behavior:'smooth'})});return b}function enh(){var l=document.querySelectorAll('.optrack');for(var i=0;i<l.length;i++){var tr=l[i],p=tr.parentNode,has=p.querySelector(':scope > .ota'),ov=tr.scrollWidth>tr.clientWidth+4;if(ov&&!has){p.classList.add('otw');p.appendChild(mk('l','‹',-1));p.appendChild(mk('r','›',1))}else if(!ov&&has){var a=p.querySelectorAll(':scope > .ota');for(var j=0;j<a.length;j++)a[j].remove()}}}var q=0;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;enh();},350);}).observe(document.body,{childList:true,subtree:false});addEventListener('resize',enh);document.addEventListener('wheel',function(e){var t=e.target.closest?e.target.closest('.optrack'):null;if(!t||t.scrollWidth<=t.clientWidth)return;if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){t.scrollLeft+=(getComputedStyle(t).direction==='rtl'?-1:1)*e.deltaY;e.preventDefault()}},{passive:false});var dn=null,x0=0,s0=0,mv=false;document.addEventListener('mousedown',function(e){var t=e.target.closest?e.target.closest('.optrack'):null;if(!t||e.button)return;dn=t;x0=e.clientX;s0=t.scrollLeft;mv=false});document.addEventListener('mousemove',function(e){if(!dn)return;var d=e.clientX-x0;if(Math.abs(d)>5){mv=true;dn.classList.add('dragging')}if(mv)dn.scrollLeft=s0-d});document.addEventListener('mouseup',function(){if(dn){dn.classList.remove('dragging');dn=null}});document.addEventListener('click',function(e){if(mv){e.stopPropagation();e.preventDefault();mv=false}},true);})();</script><script id="topfix">(function(){var mq=window.matchMedia('(min-width:821px) and (min-height:561px)');
+var ph=null;
+function place(){var c=document.getElementById('cupchip'),r=document.getElementById('res'),w=document.querySelector('.top .who'),l=document.getElementById('lvlPlate');
+ if(r&&!ph){ph=document.createComment('res');r.parentNode.insertBefore(ph,r)}
+ if(mq.matches){
+  if(c&&l&&l.parentNode&&c.parentNode!==l.parentNode)l.parentNode.insertBefore(c,l);
+  if(r&&w&&r.parentNode!==w)w.appendChild(r)}
+ else{var row=document.querySelector('.who-row');if(c&&row&&c.parentNode!==row)row.appendChild(c);
+  if(r&&ph&&ph.parentNode&&r.parentNode!==ph.parentNode)ph.parentNode.insertBefore(r,ph)}}
+place();if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place);
+document.addEventListener('DOMContentLoaded',place);})();
+</script>
+
+
+
+
+<script id="v196-evcarousel-js" src="/assets/lobby-mod-13.js?v=377"></script>
+
+
+
+
+<script id="v197-wktop-js">
+(function(){
+  var listEl = document.getElementById('wktList');
+  var meEl = document.getElementById('wktMe');
+  var allBtn = document.getElementById('wktAllBtn');
+  var plate = document.getElementById('wkTopPlate');
+  if(!listEl || !meEl) return;
+
+  function toFa(n){
+    if(typeof faNum === 'function') return faNum(n);
+    return String(n).replace(/[0-9]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+  }
+  function leagueLabel(c){
+    try{
+      if(typeof leagueOf === 'function' && typeof LEAGUES !== 'undefined'){
+        var l = LEAGUES[leagueOf(c)];
+        if(l && l.n) return 'لیگ ' + l.n;
+      }
+    }catch(_){}
+    if(c >= 2600) return 'لیگ مارشال';
+    if(c >= 2000) return 'لیگ سرلشکر';
+    if(c >= 1500) return 'لیگ سرهنگ';
+    return 'لیگ ستوان';
+  }
+  function openFullRanks(){
+    try{ if(typeof sfx === 'function') sfx('tick'); }catch(_){}
+    if(typeof window.openLeaderboard === 'function'){ window.openLeaderboard(); return; }
+    if(typeof gameAct === 'function'){ gameAct('ranks'); }
+  }
+
+  var WEEKLY_BASE = [
+    { name: 'General_Tiger', cups: 3420 },
+    { name: 'Ivan_88', cups: 3185 },
+    { name: 'Soroush', cups: 2890 },
+    { name: 'Shadow', cups: 2640 },
+    { name: 'Nima', cups: 2310 },
+    { name: 'AliReza', cups: 1980 },
+    { name: 'Kian', cups: 1715 },
+    { name: 'Hiro', cups: 1490 },
+    { name: 'Leon', cups: 1210 }
+  ];
+
+  function renderWeeklyTop(){
+    var meName = 'فرمانده', meCups = 1367;
+    try{
+      if(typeof S !== 'undefined' && S && S.player){
+        meName = S.player.name || meName;
+        meCups = Number(S.player.cups || 0);
+      }
+    }catch(_){}
+
+    var rows = WEEKLY_BASE.map(function(x){
+      return { name: x.name, cups: x.cups, me: false };
+    });
+    rows.push({ name: meName, cups: meCups, me: true });
+    rows.sort(function(a, b){ return b.cups - a.cups; });
+
+    var myRank = 1;
+    for(var i = 0; i < rows.length; i++){
+      if(rows[i].me){ myRank = i + 1; break; }
+    }
+
+    var top4 = rows.slice(0, 4);
+    listEl.innerHTML = top4.map(function(r, idx){
+      var rk = idx + 1;
+      return '<div class="wkt-row r' + rk + (r.me ? ' is-me' : '') + '">'
+        + '<span class="wkt-rank">' + toFa(rk) + '</span>'
+        + '<div class="wkt-info">'
+        + '<div class="wkt-name">' + r.name + (r.me ? '<span class="wkt-tag">شما</span>' : '') + '</div>'
+        + '<div class="wkt-lg">' + leagueLabel(r.cups) + '</div>'
+        + '</div>'
+        + '<div class="wkt-pts">' + toFa(r.cups.toLocaleString('en-US')) + ' <small>🏆</small></div>'
+        + '</div>';
+    }).join('');
+
+    meEl.innerHTML = '<div class="wkt-me-bar" title="مشاهده جدول رتبه‌بندی">'
+      + '<span class="wkt-me-rk">رتبهٔ شما: #' + toFa(myRank) + '</span>'
+      + '<span class="wkt-me-nm">' + meName + '</span>'
+      + '<span class="wkt-pts">' + toFa(meCups.toLocaleString('en-US')) + ' <small>🏆</small></span>'
+      + '</div>';
+    var brMr = document.getElementById('brMyRank');
+    if(brMr) brMr.textContent = 'رتبهٔ شما: #' + toFa(myRank) + ' · ' + toFa(meCups.toLocaleString('en-US')) + ' 🏆';
+  }
+  window.__refreshWeeklyTop = renderWeeklyTop;
+
+  if(allBtn) allBtn.addEventListener('click', function(e){ e.stopPropagation(); openFullRanks(); });
+  if(plate) plate.addEventListener('click', function(e){
+    if(e.target.closest('.wkt-row,.wkt-me-bar')) openFullRanks();
+  });
+
+  renderWeeklyTop();
+  setInterval(function(){if(!document.hidden&&!document.querySelector('.ovl'))renderWeeklyTop();}, 30000);
+})();
+</script>
+
+
+<script>
+window.openSkills=function(){
+  const SK_DESC=window.__SK_DESC||{};
+  const A=(window.__V6_ASSETS&&window.__V6_ASSETS.skills)||{};
+  const POR=(window.__V6_ASSETS&&window.__V6_ASSETS.portraits)||{};
+  const N=window.__V6_SKN||{};
+  const keys=Object.keys(N);
+  const atkCount=keys.filter(k=>!k.endsWith('_def')).length;
+  const defCount=keys.filter(k=>k.endsWith('_def')).length;
+  let flt='all', q='', sel=keys[0]||'';
+  const m=overlay(`<div class="modal skl-modal skl-v2 v347-vault">${X}
+    <div class="v347-vault-nav"><button type="button" class="v347-vn" data-vnav="mdl"><img class="v358-vn-ic" src="/assets/img/ui/icon_medals_v358.webp?v=377" alt=""> مدال‌ها</button><button type="button" class="v347-vn on" data-vnav="skl"><img class="v358-vn-ic" src="/assets/img/ui/icon_skills_v358.webp?v=377" alt=""> اسکیل‌ها</button><button type="button" class="v347-vn" data-vnav="skn"><img class="v358-vn-ic" src="/assets/img/ui/icon_skins_v358.webp?v=377" alt=""> اسکین‌ها</button></div>
+    <div class="skl-hdr">
+      <div><h3>دائرةالمعارف اسکیل‌های فرماندهان</h3><small>مشاهدهٔ اثر تاکتیکی و دارندگان هر اسکیل</small></div>
+    </div>
+    <div class="skl-ctrl">
+      <div class="skl-tabs" id="sklTabs">
+        <button class="skl-tab on" data-f="all">همه (${fa(keys.length)})</button>
+        <button class="skl-tab" data-f="atk">تهاجمی (${fa(atkCount)})</button>
+        <button class="skl-tab" data-f="def">دفاعی (${fa(defCount)})</button>
+      </div>
+      <input id="sklSearch" class="skl-search" placeholder="جستجوی اسکیل…">
+    </div>
+    <div class="skl-body">
+      <div class="skl-grid" id="sklGrid"></div>
+      <div class="skl-detail" id="sklDetail"></div>
+    </div>
+  </div>`);
+  function drawDetail(){
+    const box=m.el.querySelector('#sklDetail');
+    if(!sel||!N[sel]){box.innerHTML='';return;}
+    const isDef=sel.endsWith('_def');
+    box.className='skl-detail '+(isDef?'is-def':'is-atk');
+    const holders=GENERALS.filter(g=>(g.sk||[]).some(s=>s[0]===sel));
+    const bumps=window.__SK_BUMP||[0,2,4,7,10];
+    const gBtns=holders.map(g=>{
+      const s=(g.sk||[]).find(x=>x[0]===sel);
+      const pUrl=POR[g.p]||'';
+      const TM=(window.__THEME_META&&g.theme&&window.__THEME_META[g.theme])||null;
+      const tCls=TM&&TM.skCls?(' '+TM.skCls):'';
+      return `<button class="skl-gbtn${tCls}" data-gid="${g.id}" title="${g.name}">${pUrl?`<img src="${pUrl}" alt="">`:''}<span>${g.name}</span><em>${s?s[1]:''}</em></button>`;
+    }).join('');
+    const scalePills=bumps.map((b,i)=>`<span>سطح ${fa(i+1)}: <b>+${fa(b)}٪</b></span>`).join('');
+    box.innerHTML=`<div class="skl-detail-ico">${A[sel]?`<img src="${A[sel]}" alt="">`:''}</div>
+      <div class="skl-detail-body">
+        <div class="skl-detail-top"><b>${N[sel]}</b><span class="skl-tag ${isDef?'def':'atk'}">${isDef?'اسکیل دفاعی':'اسکیل تهاجمی'}</span><span class="skl-hcnt">${fa(holders.length)} فرمانده</span></div>
+        <p class="skl-detail-desc">${SK_DESC[sel]||'مهارت ویژهٔ فرماندهی در میدان نبرد.'}</p>
+        <div class="skl-scale-row">${scalePills}</div><div class="skl-gens"><small>فرماندهان دارنده (برای جزئیات بزنید):</small><div class="skl-glist">${gBtns||'<small>—</small>'}</div></div>
+      </div>`;
+    box.querySelectorAll('[data-gid]').forEach(b=>{
+      b.onclick=()=>{if(typeof openDetail==='function')openDetail(b.dataset.gid)};
+    });
+  }
+  function drawGrid(){
+    const qq=q.trim();
+    const list=keys.filter(k=>{
+      if(flt==='def'&&!k.endsWith('_def'))return false;
+      if(flt==='atk'&&k.endsWith('_def'))return false;
+      if(qq&&N[k].indexOf(qq)<0)return false;
+      return true;
+    });
+    if(list.length&&!list.includes(sel))sel=list[0];
+    const g=m.el.querySelector('#sklGrid');
+    g.innerHTML=list.length?list.map(k=>{
+      const isDef=k.endsWith('_def');
+      const cnt=GENERALS.filter(gn=>(gn.sk||[]).some(s=>s[0]===k)).length;
+      const desc=SK_DESC[k]||'مهارت ویژهٔ فرماندهی در میدان نبرد.';
+      return `<button class="skl-card v358-skl-card ${isDef?'is-def':'is-atk'}${k===sel?' on':''}" data-k="${k}">
+        <span class="skl-ic">${A[k]?`<img src="${A[k]}" alt="">`:''}</span>
+        <span class="skl-meta">
+          <span class="skl-row1"><b>${N[k]}</b><em class="skl-pill ${isDef?'def':'atk'}">${isDef?'دفاعی':'تهاجمی'}</em></span>
+          <span class="skl-desc-line">${desc}</span>
+          <span class="skl-row2"><i class="skl-cnt">${fa(cnt)} فرمانده</i><i class="skl-more">جزئیات ◂</i></span>
+        </span>
+      </button>`;
+    }).join(''):'<p style="grid-column:1/-1;text-align:center;color:#758ab8;padding:18px">اسکیلی پیدا نشد.</p>';
+    g.querySelectorAll('.skl-card').forEach(c=>{
+      c.onclick=()=>{try{sfx('click')}catch(x){}sel=c.dataset.sk;drawGrid();drawDetail();};
+    });
+    drawDetail();
+  }
+  m.el.querySelectorAll('.skl-tab').forEach(t=>{
+    t.onclick=()=>{try{sfx('click')}catch(x){}flt=t.dataset.f;m.el.querySelectorAll('.skl-tab').forEach(x=>x.classList.toggle('on',x===t));drawGrid();};
+  });
+  const si=m.el.querySelector('#sklSearch');
+  if(si)si.addEventListener('input',e=>{q=e.target.value;drawGrid();});
+  drawGrid();
+};
+</script>
+
+
+
+<script id="v201-lobby-season-js" src="/assets/lobby-mod-14.js?v=377"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script id="v134-medals-js">
+window.__PX_MEDALS=[{"id":"medal_honor","name":"نشان افتخار طلایی","cat":"atk","bonus":"+۱۰٪ حمله کل","rarity":"افسانه‌ای","desc":"بالاترین نشان شجاعت در خط مقدم؛ قدرت تهاجمی تمام یگان‌های تحت امر فرمانده را افزایش می‌دهد.","img":"/assets/img/ab08997dce87c3.webp"},{"id":"medal_victory","name":"صلیب پیروزی","cat":"def","bonus":"+۱۰٪ دفاع کل","rarity":"افسانه‌ای","desc":"نشان پایداری در نبردهای سرنوشت‌ساز؛ مقاومت دفاعی و استحکامات فرمانده را به‌طور چشمگیر بالا می‌برد.","img":"/assets/img/66b5e534e65c39.webp"},{"id":"medal_redstar","name":"ستاره سرخ شجاعت","cat":"atk","bonus":"+۱۲٪ حمله پیاده","rarity":"حماسی","desc":"اهداشده به فرماندهان تهاجمی جبهه شرق؛ قدرت آتش و روحیه پیاده‌نظام را تقویت می‌کند.","img":"/assets/img/62cf36db9d23bc.webp"},{"id":"medal_armor","name":"نشان زرهی پولادین","cat":"atk","bonus":"+۱۲٪ قدرت تانک","rarity":"حماسی","desc":"ویژه فرماندهان لشکرهای زرهی؛ نفوذ زره و قدرت شلیک تانک‌های سنگین را افزایش می‌دهد.","img":"/assets/img/ad593aac936812.webp"},{"id":"medal_air","name":"عقاب طلایی آسمان","cat":"airsea","bonus":"+۱۲٪ نبرد هوایی","rarity":"حماسی","desc":"نشان برتری هوایی برای خلبانان و مارشال‌های آسمان؛ حمله جنگنده‌ها و بمب‌افکن‌ها را تقویت می‌کند.","img":"/assets/img/e5296b77a00fee.webp"},{"id":"medal_naval","name":"لنگر طلایی ناوگان","cat":"airsea","bonus":"+۱۲٪ آتش ناوگان","rarity":"حماسی","desc":"نشان دریاداران اقیانوس‌ها؛ دقت توپخانه نبردناوها و یورش ناوهای هواپیمابر را افزایش می‌دهد.","img":"/assets/img/eb6d6870f317a3.webp"},{"id":"medal_winter","name":"مدال سپر زمستان","cat":"def","bonus":"+۱۰٪ دفاع سرما","rarity":"نادر","desc":"مقاومت یگان‌ها را در جبهه‌های یخبندان و محاصره‌های طولانی به حداکثر می‌رساند.","img":"/assets/img/675683e565ce63.webp"},{"id":"medal_blitz","name":"مدال رعد و برق","cat":"special","bonus":"+۱۰٪ سرعت عملیات","rarity":"حماسی","desc":"نشان پیشروی برق‌آسا؛ سرعت جابه‌جایی نیروها و تدارکات جبهه را افزایش می‌دهد.","img":"/assets/img/bcf7868ca49db3.webp"},{"id":"medal_supreme","name":"نشان عالی ستاد کل","cat":"special","bonus":"+۸٪ تمام آمارها","rarity":"افسانه‌ای","desc":"عالی‌ترین نشان ستاد فرماندهی ۱۹۳۹؛ قدرت، حمله، دفاع و سرعت فرمانده را هم‌زمان تقویت می‌کند.","img":"/assets/img/3d22921de1d0b3.webp"},{"id":"medal_elalamein","name":"مدال العلمین (فصل ۳)","cat":"atk","bonus":"+۱۴٪ حمله صحرا","rarity":"افسانه‌ای · فصل ۳","desc":"مدال انحصاری بتل‌پس فصل ۳ صحرای آفریقا؛ قدرت تهاجمی یگان‌های زرهی و پیاده را در نبردهای صحرایی به‌شدت افزایش می‌دهد.","img":"/assets/img/303f2e484d9385.webp"},{"id":"medal_sandstorm","name":"ستاره طوفان شن (فصل ۳)","cat":"def","bonus":"+۱۴٪ دفاع صحرا","rarity":"افسانه‌ای · فصل ۳","desc":"مدال انحصاری بتل‌پس فصل ۳؛ استقامت و دفاع فرمانده را در برابر طوفان شن و حملات گسترده بالا می‌برد.","img":"/assets/img/83208e5c99d058.webp"}];
+window.__autoGenMedals=function(g){
+  var M=window.__PX_MEDALS||[];
+  if(!M.length||!g)return [];
+  var byId={};for(var i=0;i<M.length;i++)byId[M[i].id]=M[i];
+  var ids=[];
+  function add(id){if(byId[id]&&ids.indexOf(id)<0)ids.push(id);}
+  var skStr=(g.sk||[]).map(function(s){return String(s[0]||'');}).join(' ');
+  var x=(typeof gx==='function')?gx(g):{};
+  var ter=(x&&x.ter)||g.ter||'';
+  if(g.spec==='air'){add('medal_air');}
+  else if(g.spec==='naval'){add('medal_naval');}
+  else if(ter==='desert'||skStr.indexOf('desert')>=0){add('medal_elalamein');}
+  else if(ter==='snow'||skStr.indexOf('winter')>=0){add('medal_winter');}
+  else if(skStr.indexOf('tank')>=0||skStr.indexOf('armor')>=0){add('medal_armor');}
+  else if(skStr.indexOf('sov_')>=0||skStr.indexOf('wave_')>=0||skStr.indexOf('inf_')>=0){add('medal_redstar');}
+  else if(skStr.indexOf('_def')>=0||skStr.indexOf('fort')>=0){add('medal_victory');}
+  else{add('medal_blitz');}
+
+  if(g.rarity==='rare'||g.rarity==='epic'||g.rarity==='legendary'){
+    if(ter==='desert'||skStr.indexOf('desert')>=0)add('medal_sandstorm');
+    else if(skStr.indexOf('tank')>=0)add('medal_blitz');
+    else if(skStr.indexOf('_def')>=0||ter==='mountain'||ter==='city')add('medal_victory');
+    else add('medal_honor');
+  }
+  if(g.rarity==='legendary'){
+    add('medal_supreme');
+    if(ids.length<3)add('medal_honor');
+  }
+  return ids.slice(0,3).map(function(id){return byId[id];}).filter(Boolean);
+};
+
+
+</script>
+
+
+
+
+<script id="v136-season3-bp-idcard-js">(function(){
+  var S3={"em_salute":"/assets/img/d3a35986d4704d.webp","em_victory":"/assets/img/13a80726fa7cf6.webp","sk_ship_desert":"/assets/img/3331f6dc5bdd70.webp"};
+  window.__S3_ICONS=S3;
+  if(typeof S!=="undefined"&&S.player){
+    if(typeof S.player.vkeys!=="number")S.player.vkeys=1;
+    if(typeof S.player.idCards!=="number")S.player.idCards=1;
+  }
+  if(typeof S!=="undefined"&&S.cos&&S.cos.saharaThemeOn){document.body.classList.add("s3-sahara-theme");}
+  if(typeof STK!=="undefined"){
+    STK.em_salute={n:"سلام نظامی پیکسلی",name:"سلام نظامی",svg:"<image href='"+S3.em_salute+"' x='0' y='0' width='48' height='48'/>"};
+    STK.em_victory={n:"پرچم پیروزی پیکسلی",name:"پرچم پیروزی",svg:"<image href='"+S3.em_victory+"' x='0' y='0' width='48' height='48'/>"};
+  }
+  if(typeof SKINS!=="undefined"){
+    SKINS.sk_ship_desert={n:"ناو مدیترانه (فصل ۳)",img:S3.sk_ship_desert,p:["#b8c8d8","#68829e","#f2e6c8"]};
+  }
+})();</script>
+
+
+<script id="v137-leagues-levels-profile-js" src="/assets/lobby-mod-15.js?v=377"></script>
+
+
+
+<script id="v138-epic-opener-js" src="/assets/lobby-mod-16.js?v=377"></script>
+
+<script id="v141-hub-match-bridge-js">
+(function(){
+  var isPf=(window.name==="pfonly");
+  function postToMatch(act,arg){
+    try{if(parent&&parent!==window)parent.postMessage({hub:1,act:act,arg:arg},"*");}catch(e){}
+  }
+  function pushProfileSync(){
+    try{
+      if(typeof S==="undefined"||!S.player)return;
+      var p=S.player;
+      var avHtml="";
+      try{
+        if(typeof window.__getEqAvatarURI==="function")avHtml='<img src="'+window.__getEqAvatarURI()+'" alt="">';else if(typeof avatarArt==="function"&&p.avatar)avHtml=avatarArt(p.avatar);
+        else{var avEl=document.getElementById("avatar");if(avEl)avHtml=avEl.innerHTML;}
+      }catch(e){}
+      var li=(typeof leagueOf==="function")?leagueOf(p.cups||0):0;
+      var lgName=(typeof LEAGUES!=="undefined"&&LEAGUES[li])?LEAGUES[li].n:"";
+      postToMatch("profileSync",{
+        name:p.name||"فرمانده",
+        level:p.level||1,
+        cups:p.cups||0,
+        bars:Math.round(p.bars||0),
+        avatarId:p.avatar||"",
+        avatarHtml:avHtml,
+        leagueName:lgName
+      });
+    }catch(e){}
+  }
+  window.__pushProfileSync=pushProfileSync;
+
+  
+  
+  var _origOpenProf=window.openProfile;
+  if(typeof _origOpenProf==="function"){
+    window.openProfile=function(){
+      var res=_origOpenProf.apply(this,arguments);
+      try{
+        var ovs=document.querySelectorAll(".ovl");
+        var topOv=ovs[ovs.length-1];
+        if(topOv){
+          topOv.classList.add("pfo");
+          var saveBtn=topOv.querySelector("#idcSaveBtn");
+          if(saveBtn)saveBtn.addEventListener("click",function(){setTimeout(pushProfileSync,60);});
+          topOv.addEventListener("click",function(ev){
+            if(ev.target.closest(".idc-av-it")||ev.target.closest("#idcSaveBtn"))setTimeout(pushProfileSync,60);
+          });
+        }
+      }catch(e){}
+      pushProfileSync();
+      return res;
+    };
+    try{openProfile=window.openProfile;}catch(e){}
+  }
+
+  
+  var _allSent=false;
+  function sendAllGens(){
+    if(_allSent||isPf)return;
+    try{
+      if(typeof GENERALS==="undefined"||!Array.isArray(GENERALS)||!GENERALS.length)return;
+      if(window.__V6_ASSETS){
+        postToMatch("v6Assets",{assets:window.__V6_ASSETS,skn:window.__V6_SKN||{},skDesc:window.__SK_DESC||{},themeMeta:window.__THEME_META||{}});
+      }
+      var list=GENERALS.filter(function(g){return !g.theme;}).map(function(g){
+        return {id:g.id,name:g.name,nick:g.nick||"",country:g.country,spec:g.spec,rarity:g.rarity,baseOvr:g.ovr,ovr:g.ovr,st:g.st,lv:0,logo:g.logo||g.country||"",sk:g.sk||[],p:g.p||"",bg:g.bg||g.country||""};
+      });
+      postToMatch("allGensData",list);
+      pushProfileSync();
+      _allSent=true;
+    }catch(e){}
+  }
+  setTimeout(sendAllGens,400);
+  setTimeout(sendAllGens,1800);
+  setInterval(function(){if(!document.hidden)pushProfileSync();},12000);
+
+  
+  if(isPf){
+    setTimeout(function(){
+      try{
+        postToMatch("pfReady",1);
+      }catch(e){}
+    },180);
+  }
+})();
+</script>
+
+
+
+
+
+
+<script id="v149-polish-js">
+(function(){
+  var BULLION_URI="/assets/img/978d0cdb75e095.webp";
+  if(window.__AS)window.__AS.ic_bars_s=BULLION_URI;
+
+  function faN(v){var F="۰۱۲۳۴۵۶۷۸۹";return String(v).replace(/\d/g,function(d){return F[d];});}
+
+   
+  var RANKS0=[
+    {lv:0,n:"سرباز ۱",perk:"شروع خدمت · +۱۰ شمش",ico:0},
+    {lv:3,n:"سرباز ۲",perk:"+۱۵ شمش",ico:1},
+    {lv:6,n:"سرباز ۳",perk:"+۲۰ شمش",ico:2},
+    {lv:10,n:"سرجوخه ۱",perk:"+۲۵ شمش",ico:3},
+    {lv:14,n:"سرجوخه ۲",perk:"+۳۰ شمش",ico:4},
+    {lv:18,n:"سرجوخه ۳",perk:"+۳۵ شمش",ico:5},
+    {lv:23,n:"گروهبان ۱",perk:"+۴۰ شمش",ico:6},
+    {lv:28,n:"گروهبان ۲",perk:"+۴۵ شمش",ico:7},
+    {lv:34,n:"گروهبان ۳",perk:"+۵۰ شمش",ico:8},
+    {lv:40,n:"استوار ۱",perk:"+۱ کلید فوری",ico:9},
+    {lv:47,n:"استوار ۲",perk:"+۶۰ شمش",ico:10},
+    {lv:54,n:"استوار ۳",perk:"+۷۰ شمش",ico:11},
+    {lv:62,n:"ستوان ۱",perk:"+۸۰ شمش",ico:12},
+    {lv:70,n:"ستوان ۲",perk:"+۱ کلید فوری",ico:13},
+    {lv:79,n:"ستوان ۳",perk:"+۹۰ شمش",ico:14},
+    {lv:88,n:"سروان ۱",perk:"+۱۰۰ شمش",ico:15},
+    {lv:98,n:"سروان ۲",perk:"+۱ شناسنامه نام",ico:16},
+    {lv:108,n:"سروان ۳",perk:"+۱۲۰ شمش",ico:17},
+    {lv:120,n:"سرگرد ۱",perk:"+۱۴۰ شمش",ico:18},
+    {lv:132,n:"سرگرد ۲",perk:"+۲ کلید فوری",ico:19},
+    {lv:145,n:"سرگرد ۳",perk:"+۱۶۰ شمش",ico:20},
+    {lv:160,n:"سرهنگ ۱",perk:"+۱۸۰ شمش",ico:21},
+    {lv:175,n:"سرهنگ ۲",perk:"+۲۰۰ شمش",ico:22},
+    {lv:192,n:"سرهنگ ۳",perk:"+۲ کلید فوری",ico:23},
+    {lv:210,n:"سرتیپ",perk:"+۲۵۰ شمش",ico:24},
+    {lv:235,n:"سرلشکر",perk:"+۳۰۰ شمش",ico:25},
+    {lv:265,n:"سپهبد",perk:"+۴۰۰ شمش",ico:26},
+    {lv:300,n:"فیلدمارشال کل",perk:"+۵۰۰ شمش · نشان افتخار",ico:27}
+  ];
+  function curLv(){
+    if(typeof S==="undefined"||!S.player)return 0;
+    if(typeof S.player.level!=="number"||isNaN(S.player.level))S.player.level=0;
+    if(!S.player._v149Lv0Init&&S.player.level===1&&(S.player.xp||0)===0){S.player.level=0;S.player._v149Lv0Init=1;try{save();}catch(e){}}
+    return Math.max(0,S.player.level);
+  }
+  function rkIdx0(lv){
+    var idx=0;for(var i=0;i<RANKS0.length;i++)if(lv>=RANKS0[i].lv)idx=i;return idx;
+  }
+
+  window.openLevels=function(){
+    var p=(typeof S!=="undefined"&&S.player)?S.player:{level:0,xp:0,xpMax:100};
+    var lv=curLv(), ri=rkIdx0(lv), cur=RANKS0[ri], next=RANKS0[ri+1];
+    var RK=window.__PX_RANKS||[];
+    var pct=Math.max(0,Math.min(100,((p.xp||0)/(p.xpMax||100))*100));
+    var rows=RANKS0.map(function(x,idx){
+      var cls=idx===ri?" cur":(idx<ri?" done":"");
+      return '<div class="pxm-tier'+cls+'"><img class="px-rk-img" src="'+(RK[x.ico!=null?x.ico:Math.min(RK.length-1,idx)]||"")+'" alt=""><b>'+x.n+'</b><span>از سطح '+faN(x.lv)+'</span><em>'+x.perk+'</em></div>';
+    }).join("");
+    overlay('<div class="modal pxm-modal">'+(typeof X!=="undefined"?X:'<button class="xbtn" data-close>✕</button>')
+      +'<div class="pxm-hdr"><img class="px-rk-img" src="'+(RK[cur&&cur.ico!=null?cur.ico:Math.min(RK.length-1,ri)]||"")+'" alt=""><div style="flex:1"><h3>🎖 درجه '+cur.n+' · سطح '+faN(lv)+'</h3>'
+      +'<small>تجربه: '+faN(p.xp||0)+' / '+faN(p.xpMax||100)+(next?' · درجه بعدی: '+next.n+' (سطح '+faN(next.lv)+')':' · بالاترین درجه نظامی!')+'</small>'
+      +'<div class="pxm-prog"><i style="width:'+pct.toFixed(1)+'%"></i></div></div></div>'
+      +'<div class="pxm-grid">'+rows+'</div></div>');
+  };
+
+   
+  function syncLobbyMedalsToMatch(){
+    try{
+      if(typeof S==="undefined")return;
+      S.genMedals=S.genMedals||{};
+      var payload={
+        assigned:S.genMedals,
+        medals:(window.__PX_MEDALS||[]).map(function(m){return {id:m.id,name:m.name,bonus:m.bonus,cat:m.cat,img:m.img};})
+      };
+      try{localStorage.setItem("setad1939_lobby_medals_v149",JSON.stringify(payload));}catch(e){}
+      if(typeof gameAct==="function")gameAct("medalsSync",payload);
+    }catch(e){}
+  }
+  window.__syncLobbyMedalsToMatch=syncLobbyMedalsToMatch;
+
+    setTimeout(function(){
+    try{
+      var lv=curLv(), ri=rkIdx0(lv), RK=window.__PX_RANKS||[];
+      var pl=document.getElementById("plvl");
+      if(pl&&RK[ri])pl.innerHTML='<img src="'+RK[ri]+'" title="'+RANKS0[ri].n+' (سطح '+faN(lv)+')" alt="">';
+      syncLobbyMedalsToMatch();
+    }catch(e){}
+  },350);
+})();
+</script>
+
+<script id="v155-skins-js" src="/assets/lobby-mod-17.js?v=377"></script>
+
+
+
+<script id="v173-ww2-book-medals-js" src="/assets/lobby-mod-18.js?v=377"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+<script id="v181-season4-normandy-bp-js" src="/assets/lobby-mod-19.js?v=377"></script>
+
+
+
+
+<script id="v216-normandy-and-skins-sync" src="/assets/lobby-mod-20.js?v=377"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script id="v236-cr-right-tabs-js">
+(function(){
+  function initRcTabs(){
+    var col = document.querySelector('.col.right');
+    var bar = document.getElementById('rcCrTabs');
+    if(!col || !bar) return;
+    var saved = 'mis';
+    try{ var s = localStorage.getItem('rc_tab_v236'); if(s==='mis'||s==='top') saved=s; }catch(e){}
+    function setTab(t, playSfx){
+      col.setAttribute('data-rc-tab', t);
+      bar.querySelectorAll('.rc-cr-tab').forEach(function(b){
+        var on = b.dataset.rct === t;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      try{ localStorage.setItem('rc_tab_v236', t); }catch(e){}
+      if(playSfx){ try{ if(typeof sfx==='function') sfx('tick'); }catch(e){} }
+    }
+    bar.addEventListener('click', function(e){
+      var b = e.target.closest('.rc-cr-tab[data-rct]');
+      if(b) setTab(b.dataset.rct, true);
+    });
+    setTab(saved, false);
+
+    // Watch #gameMis to light up green dot on Missions tab whenever any mission is ready to claim
+    var gm = document.getElementById('gameMis');
+    var misTab = bar.querySelector('[data-rct="mis"]');
+    function syncDot(){
+      if(!gm || !misTab) return;
+      var ready = !!gm.querySelector('.mclaim, .dm.ready');
+      misTab.classList.toggle('has-ready', ready);
+    }
+    syncDot();
+    if(gm && typeof MutationObserver !== 'undefined'){
+      new MutationObserver(syncDot).observe(gm, {childList:true, subtree:true});
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initRcTabs);
+  else initRcTabs();
+})();
+</script>
+
+
+<script id="v239-normandy-showcase-cards">
+(function(){
+  function fillNormandySlide(){
+    var mm = document.getElementById('mmCard');
+    if(!mm || typeof G === 'undefined' || typeof cardHTML !== 'function') return;
+    var ids = ['eisenhower_normandy','rommel_normandy','montgomery_normandy','bradley_normandy','ramsey_normandy'];
+    var list = ids.map(function(id){ return G[id]; }).filter(Boolean);
+    if(!list.length) return;
+    mm.classList.add('mm-normandy-row');
+    mm.onclick = null;
+    mm.innerHTML = list.map(function(g){
+      return '<div class="mm-ncard" data-gid="'+g.id+'" title="مشاهده جزئیات '+g.name+'">'+cardHTML(g,{level:0})+'</div>';
+    }).join('');
+    mm.addEventListener('click', function(e){
+      var c = e.target.closest('.mm-ncard[data-gid]');
+      if(c && typeof openDetail === 'function'){
+        try{ if(typeof sfx==='function') sfx('tick'); }catch(_){}
+        openDetail(c.dataset.gid);
+      }
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(fillNormandySlide, 60); });
+  else setTimeout(fillNormandySlide, 60);
+})();
+</script>
+
+
+<script id="v242-profile-identity-js" src="/assets/lobby-mod-21.js?v=377"></script>
+
+
+<script id="v243-chests-and-sculpted-frames-js" src="/assets/lobby-mod-22.js?v=377"></script>
+
+
+<script id="v250-doomsday-prune-js">
+(function(){
+  var REMOVED = ['patton_doomsday','montgomery_doomsday','manstein_doomsday','macarthur_doomsday','yamashita_doomsday'];
+  var RM = {}; REMOVED.forEach(function(id){ RM[id] = 1; });
+  function pruneState(){
+    try{
+      if(typeof S === 'undefined' || !S) return;
+      var changed = false;
+      if(Array.isArray(S.owned)){
+        var no = S.owned.filter(function(id){ return !RM[id]; });
+        if(no.length !== S.owned.length){ S.owned = no; changed = true; }
+      }
+      if(Array.isArray(S.deck)){
+        var nd = S.deck.filter(function(id){ return !RM[id]; });
+        if(nd.length !== S.deck.length){ S.deck = nd; changed = true; }
+      }
+      if(S.owned && !Array.isArray(S.owned) && typeof S.owned === 'object'){
+        REMOVED.forEach(function(id){ if(id in S.owned){ delete S.owned[id]; changed = true; } });
+      }
+      ['lv','dup','xp','medals','fav','stars'].forEach(function(k){
+        if(S[k] && typeof S[k] === 'object' && !Array.isArray(S[k])){
+          REMOVED.forEach(function(id){ if(id in S[k]){ delete S[k][id]; changed = true; } });
+        }
+      });
+      if(changed && typeof save === 'function'){ try{ save(); }catch(_){} }
+    }catch(_){}
+  }
+  pruneState();
+  window.addEventListener('DOMContentLoaded', pruneState);
+  setTimeout(pruneState, 400);
+})();
+</script>
+
+
+<script id="v252-taksquad-video-ad-js">
+(function(){
+  function initTakAd(){if(window.__v309LowPower){var _cb=document.getElementById('takAdCanvas');if(_cb)_cb.style.display='none';}
+    var box = document.getElementById('takAdBanner');
+    var cv = document.getElementById('takAdCanvas');
+    var stage = document.getElementById('takAdStage');
+    var segWrap = document.getElementById('takAdSegs');
+    if(!box || !cv || !stage || !segWrap || box.dataset.ready) return;
+    box.dataset.ready = '1';
+
+    var scenes = Array.prototype.slice.call(stage.querySelectorAll('.tak-sc'));
+    var segs = Array.prototype.slice.call(segWrap.querySelectorAll('span i'));
+    var SCENE_MS = 3800;
+    var cur = 0, elapsed = 0, paused = false;
+    var ctx = cv.getContext('2d');
+
+    // Floating cyber particles
+    var pts = [];
+    for(var i=0;i<22;i++){
+      pts.push({
+        x: Math.random(), y: Math.random(),
+        vx: (Math.random()-0.5)*0.0005, vy: -0.0004 - Math.random()*0.0008,
+        r: 0.8 + Math.random()*1.6,
+        c: i%3===0 ? '#ff2a3c' : (i%3===1 ? '#ff6b78' : '#ffffff')
+      });
+    }
+
+    // 3D Torus Knot wireframe vertices (echoing TAK Squad WebGL 3D aesthetic)
+    var knot = [];
+    var KN = 72;
+    for(var k=0;k<KN;k++){
+      var t = (k/KN)*Math.PI*2;
+      var r = 0.56 + 0.24*Math.cos(3*t);
+      knot.push([r*Math.cos(2*t), r*Math.sin(2*t), 0.28*Math.sin(3*t)]);
+    }
+
+    function setScene(idx){
+      cur = idx % scenes.length;
+      scenes.forEach(function(el, i){ el.classList.toggle('on', i === cur); });
+      segs.forEach(function(bar, i){
+        bar.style.width = i < cur ? '100%' : '0%';
+      });
+    }
+    setScene(0);
+
+    box.addEventListener('mouseenter', function(){ paused = true; });
+    box.addEventListener('mouseleave', function(){ paused = false; });
+
+    var last = performance.now(), drawAcc = 0, ang = 0;
+    function tick(now){
+      if(document.hidden || document.body.classList.contains('v312-modal-open')){
+        last = now; setTimeout(function(){requestAnimationFrame(tick)},80); return;
+      }
+      if(window.__v312LowDev){
+        if(window.__v313BannerDrawn){ return; }
+        window.__v313BannerDrawn = 1;
+      }
+      var dt = Math.min(80, Math.max(0, now - last));
+      last = now;
+
+      // Skip heavy work when banner is hidden
+      if(box.offsetWidth > 0 && box.offsetHeight > 0){
+        if(!paused){
+          elapsed += dt;
+          if(elapsed >= SCENE_MS){
+            elapsed = 0;
+            setScene(cur + 1);
+          }
+          if(segs[cur] && !window.__v312LowDev && now - (window.__v314SegT || 0) >= 250){
+            window.__v314SegT = now;
+            segs[cur].style.width = Math.min(100, (elapsed / SCENE_MS)*100).toFixed(1) + '%';
+          }
+        }
+        drawAcc += dt;
+        if(drawAcc >= 33){ // ~30 FPS crisp video motion
+          drawAcc = 0;
+          var W = Math.max(180, Math.round(box.clientWidth));
+          var H = Math.max(88, Math.round(box.clientHeight));
+          if(cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
+          ang += 0.022;
+
+          // 1. Deep cyber backdrop
+          ctx.clearRect(0, 0, W, H);
+          var g = ctx.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, '#050507');
+          g.addColorStop(0.55, '#160609');
+          g.addColorStop(1, '#060507');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, W, H);
+
+          // 2. Moving perspective grid floor
+          var hor = H * 0.62;
+          ctx.strokeStyle = 'rgba(235,38,52,0.22)';
+          ctx.lineWidth = 1;
+          var shift = (now * 0.025) % 16;
+          for(var gy=0; gy<5; gy++){
+            var yy = hor + Math.pow((gy*16 + shift)/80, 1.55) * (H - hor + 10);
+            if(yy > hor && yy < H){
+              ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke();
+            }
+          }
+          for(var gx=-4; gx<=4; gx++){
+            ctx.beginPath();
+            ctx.moveTo(W*0.24 + gx*14, hor);
+            ctx.lineTo(W*0.24 + gx*64, H);
+            ctx.stroke();
+          }
+
+          // 3. Rotating glowing 3D Torus Knot on the left side (leaves right side crisp for Persian text)
+          var cx = W * 0.17, cy = H * 0.54, sc = Math.min(W, H) * 0.44;
+          var ca = Math.cos(ang), sa = Math.sin(ang);
+          var cb = Math.cos(ang*0.65), sb = Math.sin(ang*0.65);
+
+          // Glow halo behind 3D knot
+          var rg = ctx.createRadialGradient(cx, cy, 2, cx, cy, sc*1.25);
+          rg.addColorStop(0, cur%2===0 ? 'rgba(235,28,46,0.40)' : 'rgba(255,56,74,0.34)');
+          rg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = rg;
+          ctx.beginPath(); ctx.arc(cx, cy, sc*1.25, 0, Math.PI*2); ctx.fill();
+
+          ctx.beginPath();
+          for(var j=0;j<=KN;j++){
+            var p = knot[j % KN];
+            var x1 = p[0]*ca - p[2]*sa;
+            var z1 = p[0]*sa + p[2]*ca;
+            var y2 = p[1]*cb - z1*sb;
+            var z2 = p[1]*sb + z1*cb;
+            var persp = 2.2 / (2.5 - z2);
+            var px = cx + x1 * sc * persp;
+            var py = cy + y2 * sc * persp;
+            if(j===0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = cur%2===0 ? 'rgba(255,46,64,0.92)' : 'rgba(255,112,124,0.88)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          // 4. Floating neon particles
+          for(var m=0;m<pts.length;m++){
+            var q = pts[m];
+            q.x += q.vx * 33; q.y += q.vy * 33;
+            if(q.y < -0.05){ q.y = 1.05; q.x = Math.random(); }
+            if(q.x < 0) q.x = 1; if(q.x > 1) q.x = 0;
+            ctx.fillStyle = q.c;
+            ctx.globalAlpha = 0.55;
+            ctx.beginPath(); ctx.arc(q.x*W, q.y*H, q.r, 0, Math.PI*2); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+      }
+      if(!window.__v312LowDev) setTimeout(function(){requestAnimationFrame(tick)},80);
+    }
+    if(window.__v312LowDev){ tick(performance.now()); } else { setTimeout(function(){requestAnimationFrame(tick)},80); }
+    // Expose scene jump helper for testing
+    window.__takAdSetScene = function(i){ elapsed = 0; setScene(i); };
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTakAd);
+  else initTakAd();
+  setTimeout(initTakAd, 300);
+})();
+</script>
+
+
+
+
+<script>(function(){if(window.name!=='pfonly')return;function tr(){try{try{var pcs=parent&&parent.document?getComputedStyle(parent.document.documentElement).colorScheme:'normal';document.documentElement.style.setProperty('color-scheme',pcs||'normal','important');}catch(e){}document.documentElement.style.setProperty('background','transparent','important');document.documentElement.style.setProperty('background-color','transparent','important');document.documentElement.style.setProperty('background-image','none','important');if(document.body){document.body.style.setProperty('background','transparent','important');document.body.style.setProperty('background-color','transparent','important');document.body.style.setProperty('background-image','none','important');}var ovs=document.querySelectorAll('.ovl');var pfovs=document.querySelectorAll('.ovl.pfo');if(pfovs.length>1){for(var k=0;k<pfovs.length-1;k++){pfovs[k].remove();}}ovs=document.querySelectorAll('.ovl');if(ovs.length>1){for(var k=0;k<ovs.length-1;k++){ovs[k].remove();}ovs=document.querySelectorAll('.ovl.pfo');}for(var i=0;i<ovs.length;i++){ovs[i].style.setProperty('background',i===ovs.length-1?'rgba(6,8,10,0.38)':'transparent','important');}}catch(e){}}tr();setTimeout(tr,50);setTimeout(tr,250);setTimeout(tr,700);window.addEventListener('load',tr);})();</script>
+
+
+<script id="v310-mobile-lobby-js">
+(function(){
+  function syncMbot(){
+    var A=document.querySelector('.app');
+    var bar=document.getElementById('mbar');
+    var top=document.querySelector('.top');
+    if(!A||!A.classList.contains('m2'))return;
+    if(top){
+      var tr=top.getBoundingClientRect();
+      var th=Math.round(tr.bottom||48);
+      A.style.setProperty('--mtop',th+'px');
+      document.documentElement.style.setProperty('--mtop',th+'px');
+    }
+    if(bar){
+      var br=bar.getBoundingClientRect();
+      var bh=Math.max(54,Math.round(window.innerHeight-br.top));
+      A.style.setProperty('--mbot',bh+'px');
+      document.documentElement.style.setProperty('--mbot',bh+'px');
+    }
+  }
+  window.addEventListener('resize',syncMbot);
+  window.addEventListener('orientationchange',function(){setTimeout(syncMbot,120);});
+  setTimeout(syncMbot,120);
+  setTimeout(syncMbot,600);
+  try{
+    var barEl=document.getElementById('mbar');
+    if(barEl&&typeof ResizeObserver==='function'){new ResizeObserver(syncMbot).observe(barEl);}
+  }catch(_){}
+})();
+</script>
+
+<script id="v311-hub-guest-sync">
+(function(){
+  try{
+    var gn = localStorage.getItem('setad-guest-name');
+    if(!gn){
+      try{ var au = JSON.parse(localStorage.getItem('setad-auth-user')||'null'); if(au && au.name) gn = au.name; }catch(_){}
+    }
+    if(gn && typeof S === 'object' && S.player && (!S.player.name || S.player.name === 'AliKa' || S.player.name === 'فرمانده' || S.player.name === 'مهمان')){
+      S.player.name = gn;
+      try{ if(typeof save === 'function') save(); }catch(_){}
+      try{ if(typeof renderTop === 'function') renderTop(); }catch(_){}
+    }
+  }catch(_){}
+  window.addEventListener('message', function(ev){
+    var d = ev && ev.data;
+    if(d && d.setadGuestName && typeof S === 'object' && S.player){
+      S.player.name = String(d.setadGuestName).slice(0, 20);
+      try{ if(typeof save === 'function') save(); }catch(_){}
+      try{ if(typeof renderTop === 'function') renderTop(); }catch(_){}
+    }
+  });
+})();
+</script>
+
+
+
+<script id="v312-lobby-perf">
+(function(){
+  try{
+    var lowDev = !!(
+      (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+      (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+      window.innerWidth <= 900
+    );
+    window.__v312LowDev = lowDev;
+    if(lowDev && document.body) document.body.classList.add('v312-low-dev');
+    function tagLazy(root){
+      if(!root || !root.querySelectorAll) return;
+      var imgs = root.querySelectorAll('.glist img,.bp-grid img,.s3 img,.cg-grid img,.skn-grid img,.ovl img');
+      for(var i = 0; i < imgs.length; i++){
+        var im = imgs[i];
+        if(!im.getAttribute('loading')) im.setAttribute('loading', 'lazy');
+        if(!im.getAttribute('decoding')) im.setAttribute('decoding', 'async');
+      }
+    }
+    var obsTimer = 0;
+    function onMut(){
+      if(obsTimer) return;
+      obsTimer = setTimeout(function(){
+        obsTimer = 0;
+        if(document.body){
+          var ov = document.querySelector('.ovl');
+          document.body.classList.toggle('v312-modal-open', !!ov);
+          if(ov) tagLazy(ov);
+        }
+      }, 120);
+    }
+    if(document.body){
+      new MutationObserver(onMut).observe(document.body, { childList: true, subtree: false });
+      tagLazy(document);
+    }
+  }catch(_){}
+})();
+</script><style id="v357-rc-final-lock">
+html,html[data-season],html[data-season="autumn"],body,html[data-season] body,html[data-season="autumn"] body{
+  background:#0f1114!important;
+  background-color:#0f1114!important;
+}
+html body #desk,html[data-season] body #desk,html[data-season="autumn"] body #desk,
+html body .desk,html[data-season] body .desk,html[data-season="autumn"] body .desk{
+  background:
+    radial-gradient(ellipse 74% 52% at 50% 22%,rgba(93, 95, 98,.24) 0%,rgba(81, 83, 86,.10) 44%,transparent 72%),
+    radial-gradient(ellipse 56% 44% at 14% 84%,rgba(224, 173, 59,.11) 0%,transparent 65%),
+    radial-gradient(ellipse 56% 44% at 88% 80%,rgba(105, 107, 110,.13) 0%,transparent 65%),
+    linear-gradient(180deg,#1c1e21 0%,#16181b 54%,#0f1114 100%)!important;
+}
+html body .app>header.top,html[data-season] body .app>header.top,html[data-season="autumn"] body .app>header.top{
+  background:linear-gradient(180deg,#25272a 0%,#1c1e21 100%)!important;
+  border:2px solid #484a4d!important;
+}
+html body .app #menu .mbtn:not(.on),html[data-season] body .app #menu .mbtn:not(.on),html[data-season="autumn"] body .app #menu .mbtn:not(.on){
+  background:linear-gradient(180deg,#2f3134 0%,#242629 62%,#1e2023 100%)!important;
+  border:2px solid #525457!important;
+  color:#eaeae9!important;
+}
+html body .app #menu .mbtn:not(.on):hover,html[data-season] body .app #menu .mbtn:not(.on):hover{
+  background:linear-gradient(180deg,#3b3d40 0%,#2c2e31 62%,#242629 100%)!important;
+  border-color:#e0ad3b!important;
+}
+html body .app #rcMisPlate,html[data-season] body .app #rcMisPlate,html[data-season="autumn"] body .app #rcMisPlate,
+html body .app #wkTopPlate,html[data-season] body .app #wkTopPlate,html[data-season="autumn"] body .app #wkTopPlate,
+html body .app #evPromoPlate,html[data-season] body .app #evPromoPlate,html[data-season="autumn"] body .app #evPromoPlate,
+html body .app .right>.plate,html[data-season] body .app .right>.plate,html[data-season="autumn"] body .app .right>.plate{
+  background:linear-gradient(180deg,#2c2e31 0%,#232528 58%,#1d1f22 100%)!important;
+  border:2px solid #505255!important;
+}
+html body .app #bpPanel,html[data-season] body .app #bpPanel,html[data-season="autumn"] body .app #bpPanel{
+  border:2px solid #57595c!important;
+}
+
+html[data-season="autumn"] body div.app > header.top,
+html[data-season] body div.app > header.top,
+html body div.app > header.top {
+  background: linear-gradient(180deg, #25272a 0%, #1c1e21 100%) !important;
+  background-image: linear-gradient(180deg, #25272a 0%, #1c1e21 100%) !important;
+  border: 2px solid #484a4d !important;
+}
+html[data-season="autumn"] body div.app main.lobby aside.col.right > section#rcMisPlate.plate.pad.rc-mis-plate,
+html[data-season="autumn"] body div.app main.lobby aside.col.right > section#wkTopPlate.plate.pad.wkt-plate,
+html[data-season="autumn"] body div.app main.lobby aside.col.right > section#evPromoPlate.plate.evp-plate,
+html[data-season] body div.app main.lobby aside.col.right > section#rcMisPlate.plate.pad.rc-mis-plate,
+html[data-season] body div.app main.lobby aside.col.right > section#wkTopPlate.plate.pad.wkt-plate,
+html[data-season] body div.app main.lobby aside.col.right > section#evPromoPlate.plate.evp-plate {
+  background: linear-gradient(180deg, #2c2e31 0%, #232528 58%, #1d1f22 100%) !important;
+  background-image: linear-gradient(180deg, #2c2e31 0%, #232528 58%, #1d1f22 100%) !important;
+  border: 2px solid #505255 !important;
+}
+
+html body div.app div.slots-wrap div#slots > *,
+html body div.app div.slots-wrap div#slots > .slot,
+html body div.app div.slots-wrap div#slots > .slot.empty,
+html body div.app div.slots-wrap div#slots > .slot.ready,
+html body div.app div.slots-wrap div#slots > .slot.open,
+html body div.app div.slots-wrap div#slots > .slot.locked {
+  background: linear-gradient(180deg, #282d33 0%, #1b1f24 100%) !important;
+  border-color: #4a5058 !important;
+}
+html body div.app div.slots-wrap div#slots > .slot.ready,
+html body div.app div.slots-wrap div#slots > .slot.open {
+  border-color: #e0ad3b !important;
+}
+html body div.app button#storeBtn,
+html body div.app button#ratesBtn {
+  background: linear-gradient(180deg, #2e333a 0%, #1d2126 100%) !important;
+  border-color: #4d535c !important;
+  color: #eeeae0 !important;
+}
+</style>
+<link rel="stylesheet" href="/assets/lobby-pixel-v359.css?v=377"><link rel="stylesheet" href="/assets/lobby-perf-v377.css?v=377">
+<script src="/assets/lobby-perf-v377.js?v=377"></script>
+</body></html>

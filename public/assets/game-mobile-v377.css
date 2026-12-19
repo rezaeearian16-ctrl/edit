@@ -1,0 +1,27 @@
+/* v377 — match screen on short landscape phones: give sheets the room back */
+@media (max-height:500px) and (orientation:landscape){
+  html:not(#_) body #modal{top:48px!important;bottom:40px!important}
+  html:not(#_) body #modal .sheet{max-height:100%!important}
+  /* troops / cities headers + tabs */
+  html:not(#_) body #modal .forces-head,html:not(#_) body #modal .pa-head{height:32px!important;min-height:0!important;padding-top:2px!important;padding-bottom:2px!important}
+  html:not(#_) body #modal .forces-head h2,html:not(#_) body #modal .pa-head h2{font-size:15px!important;line-height:1.1!important;margin:0!important}
+  html:not(#_) body #modal .pa-tabs{height:34px!important;min-height:0!important}
+  html:not(#_) body #modal .pa-tabs > *{height:30px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}
+  html:not(#_) body #modal .pa-toolbar{padding-top:3px!important;padding-bottom:3px!important}
+  html:not(#_) body #modal .pa-foot{padding-top:4px!important;padding-bottom:4px!important}
+  html:not(#_) body #modal .pa-foot .pa-all{height:34px!important;min-height:0!important}
+  /* diplomacy / market / research headers */
+  html:not(#_) body #modal .v87-head{min-height:0!important}
+  html:not(#_) body #modal .v87-hrow{height:34px!important;min-height:0!important}
+  html:not(#_) body #modal .v87-tabs{height:36px!important;min-height:0!important}
+  html:not(#_) body #modal .v87-tabs > *{height:32px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}
+  html:not(#_) body #modal .v87-dip-tools{padding-top:3px!important;padding-bottom:3px!important}
+
+  /* sheets with deep chrome: the whole sheet scrolls so the list is reachable */
+  html:not(#_):not(#_) body #modal .sheet.provadmin.provadmin,html:not(#_):not(#_) body #modal .sheet.v87-dip.v87-dip,html:not(#_):not(#_) body #modal .sheet.v87-mkt.v87-mkt{overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+  html:not(#_) body #modal .sheet.provadmin .pa-main{overflow:visible!important;flex:none!important;height:auto!important;max-height:none!important}
+  html:not(#_) body #modal .sheet.provadmin .pa-list{max-height:none!important}
+  html:not(#_) body #modal .sheet.provadmin .pa-foot{position:sticky;bottom:0;z-index:2}
+  html:not(#_):not(#_) body #modal .sheet.v87-dip .v87-dip-body,html:not(#_):not(#_) body #modal .sheet.v87-mkt .v87-mkt-body{overflow:visible!important;height:auto!important;flex:none!important;max-height:none!important}
+  html:not(#_) body #modal .sheet.v87-dip .v87-dip-scroll{overflow:visible!important;height:auto!important;max-height:none!important}
+}
